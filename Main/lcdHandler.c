@@ -24,6 +24,9 @@
 
 char buf[MAX_CHARS]; //max characters
 uint8_t len = 0; //how many are on it rn
+void show_message(const char *buf, uint8_t len); //Pointer to message and const means no changing
+void messageInit(void);
+void message(unsigned int *angle);
 
 
 void show_message(const char *buf, uint8_t len) //Pointer to message and const means no changing
@@ -56,7 +59,6 @@ void messageInit(void)
 
 void message(unsigned int *angle)
 {
-
     char text[17]; // Buffer for the string representation of the angle
     snprintf(text, sizeof(text), "Angle: %d", *angle);
     Lcd4_Write_String(text);
