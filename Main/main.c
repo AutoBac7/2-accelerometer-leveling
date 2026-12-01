@@ -1,11 +1,14 @@
-#define F_CPU 16000000UL //Unsigned long defining the 16MHz clock speed of the ATmega328p
-
 #include "lcdHandler.h"
-#include <avr/io.h>
-#include <util/delay.h>
+
+int angleActual = 0; // Initialize the actual angle variable
 
 int main(void)
 {
-    message();
+    messageInit();
+    message("Waiting...");
+
+    while (1) {
+    }
+
     return 0;
 }

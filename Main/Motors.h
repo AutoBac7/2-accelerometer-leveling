@@ -16,7 +16,5 @@ void motor_init()
 
 int Servo(uint32_t angle)
 {
-
-	OCR1A = 1000 + (angle * 4000) / 1023;			//to convert from desired angle to corasponding duty cycle
-	
+	OCR1A = 1000 + (angle * 4000) / 1023;			//to convert from desired angle to corasponding duty cycle	
 }
