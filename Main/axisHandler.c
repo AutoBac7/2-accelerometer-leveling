@@ -12,7 +12,7 @@ void initComms(int i2cFrequency) {
     // Initialize I2C communication
     PRR &= ~(1 << PRTWI); // Enable TWI (I2C) module
     TWBR = i2cFrequency; // Set the I2C clock frequency
-    TWCR = (1 << TWEN) | (1 << TWIE); // Enable TWI (I2C) interface and interrupt
+    TWCR = (1 << TWEN) | (1 << TWIE) | (1 << TWEA); // Enable TWI (I2C) interface and interrupt
     if ( TWSR != 0xF8 ) { // Check if TWI is ready
         message("I2C not ready"); // Display error message on LCD
         _delay_ms(1000); // Wait for a second

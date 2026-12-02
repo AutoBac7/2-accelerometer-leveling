@@ -7,6 +7,9 @@
 #define I2C_WRITE 0
 #define I2C_FREQUENCY 100000 // Define the I2C frequency (100 kHz)
 
+#define SERVO_A 0
+#define SERVO_B 1
+
 int angleActual = 0; // Initialize the actual angle variable
 int angleDesired = 0; // Initialize the desired angle variable
 
@@ -31,13 +34,15 @@ int main(void)
 
     while (1) {
 
-        message(&angleActual); // Display the actual angle on the LCD
-        Servo(angleActual); // Update the servo position based on the actual angle
-
+        message(angleActual); // Display the actual angle on the LCD
+        servoSetAngle(SERVO_A, angleActual); // Update the servo position based on the actual angle
+        servoSetAngle(SERVO_B, angleActual);
 
     }
 
     return 0;
 }
+
+
 
 
