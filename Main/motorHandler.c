@@ -15,6 +15,9 @@ void motor_init()
     TCCR1B |= (1<<WGM12) | (1<<WGM13) | (1<<CS11);
 
     ICR1 = 19999; // Set TOP value for 50Hz PWM frequency
+
+    message("Motors ready");
+    _delay_ms(500); // Wait for a second
 }
 
 void Servo(uint32_t angle)
