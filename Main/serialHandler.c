@@ -1,15 +1,10 @@
 #define F_CPU 16000000UL //Unsigned long defining the 16MHz clock speed of the ATmega328p
+#define BAUD 9600 //Define baud rate, bits per second, serial monitor has too match
+#define UBRR_VALUE  ((F_CPU / (16UL * BAUD)) - 1)   //USART Baud Rate Register = 103 at 16 MHz
 
 #include <avr/io.h>
 #include <util/delay.h>
 #include <stdio.h>
-
-#define BAUD 9600 //Define baud rate, bits per second, serial monitor has too match
-#define UBRR_VALUE  ((F_CPU / (16UL * BAUD)) - 1)   //USART Baud Rate Register = 103 at 16 MHz
-
-void uart_init(void);
-char uart_rx(void);
-void uart_tx(char c);
 
 void uart_init(void)
 {

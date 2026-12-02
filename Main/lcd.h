@@ -41,6 +41,7 @@
 
 #include <avr/io.h>
 #include<util/delay.h>
+#include "lcdHandler.h"
 
 void pinChange(int a, int b)
 {

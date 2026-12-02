@@ -2,13 +2,9 @@
 #include <stdint.h>
 #include <util/delay.h>
 #include <stdio.h>
-#include "servo.h"
+#include "motorHandler.h"
 
-#define SERVO_TIMER_TOP 19999   // 50Hz frequency, 16MHz clock, prescaler 8
-#define SERVO_TICKS_PER_US 2u        // Each tick of the timer corresponds to 2 microseconds (16MHz / 8 prescaler)
-#define SERVO_CENTRE_US 1500u      // Centre position pulse width in microseconds
-
-uint16_t pulse;
+static uint16_t pulse;
 
 static inline uint16_t usToOCR(uint16_t pulse_us)
 {
@@ -20,15 +16,15 @@ void motor_init()
 {
     PRR = (0<< PRTIM0) | (0 << PRTIM2); // Enable Timer0 and Timer2 for PWM generation
 
-    DDRB |= (1<<DDB1); // Set PB1 as output for PWM
-    DDRB |= (1<<DDB2); // Set PB2 as output for PWM
+    DDRB |= (1<<DDB2); // Set PB1 as output for PWM
+    DDRB |= (1<<DDB3); // Set PB2 as output for PWM
 
     // Sets the timers to off
     TCCR1B = 0;
     TCCR1A = 0;
 
-    TCNT1 = 0;                  /* start the first frame cleanly   */
-    ICR1  = SERVO_TIMER_TOP;    /* TOP -> 20 ms period             */
+    TCNT1 = 0;                             /* start the first frame cleanly   */
+    ICR1  = SERVO_TIMER_TOP;              /* TOP -> 20 ms period             */
     OCR1A = SERVO_CENTRE_US;             /* both servos start centred       */
     OCR1B = SERVO_CENTRE_US;
 
@@ -36,13 +32,12 @@ void motor_init()
     TCCR1A = (1 << COM1A1) | (1 << COM1B1) | (1 << WGM11);
     TCCR1B |= (1<<WGM12) | (1<<WGM13) | (1<<CS11);
 
-    ICR1 = 19999; // Set TOP value for 50Hz PWM frequency
 
-    message("Motors ready");
+    messageTXT("Motors ready");
     _delay_ms(500); // Wait for a second
 }
 
-void servoSetAngle(servo_channel_t ch, uint16_t angle)
+void servoSetAngle(servo_channel_t ch, int angle)
 {
     if (angle > SERVO_ANGLE_MAX_DEG) {
         angle = SERVO_ANGLE_MAX_DEG; // Clamp the angle to the maximum allowed value

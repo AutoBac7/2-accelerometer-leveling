@@ -4,22 +4,19 @@
 #include <util/delay.h>
 #include <i2cmaster.h> 
 #include "axisHandler.h"
-#include "lcd.h"
+#include "lcdHandler.h"
 // here the maths for calculating the angle change of the board from the two Axeleromiters
 // inlcuded will be the I2C comunication between the two Axeleromiters and the main board
-#define 	I2C_READ 1
-#define 	I2C_WRITE 0
 
-
-void initComms(int i2cFrequency) {
+void init_Comms() {
     // Initialize I2C communication
     PRR &= ~(1 << PRTWI); // Enable TWI (I2C) module
-    TWBR = i2cFrequency; // Set the I2C clock frequency
+    TWBR = I2C_FREQUENCY; // Set the I2C clock frequency
     TWCR = (1 << TWEN) | (1 << TWIE) | (1 << TWEA); // Enable TWI (I2C) interface and interrupt
     if ( TWSR != 0xF8 ) { // Check if TWI is ready
         messageTXT("I2C not ready"); // Display error message on LCD
         _delay_ms(1000); // Wait for a second
-        initComms(i2cFrequency); // Retry initialization if not ready
+        init_Comms(); // Retry initialization if not ready
     }
     i2c_init(); 
     messageTXT("I2C ready");
