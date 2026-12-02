@@ -6,10 +6,13 @@
 #define 	I2C_READ 1
 #define 	I2C_WRITE 0
 
+typedef enum {
+    ax1 = 0011000,    // these should be the two axelerometers address on the I2C bus
+    ax2 = 0011001     // 
+} axel_channel_t;
+
 void init_Comms();
 
 void initAxisHandler(int accel1Address, int accel2Address);
 
-int readAccelerometerData();
-
-int calculateAngleChange(int accelData1, int accelData2);
+int readAccelerometerData(axel_channel_t ch);

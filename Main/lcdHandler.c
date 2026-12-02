@@ -1,19 +1,29 @@
 #define F_CPU 16000000UL //Unsigned long defining the 16MHz clock speed of the ATmega328p
 
+#define D4 eS_PORTD4
+#define D5 eS_PORTD5
+#define D6 eS_PORTD6
+#define D7 eS_PORTD7
+#define RS eS_PORTB0
+#define EN eS_PORTB1
+
+//Dummy leftover definitions for the 8 pin version
+#define D0 eS_PORTD1
+#define D1 eS_PORTD2
+#define D2 eS_PORTD3
+#define D3 eS_PORTD4
+
 #include "lcd.h"
 #include <avr/io.h>
 #include <util/delay.h>
 #include "lcdHandler.h"
 #include <stdio.h>
 
-char buf[MAX_CHARS]; //max characters
-uint8_t len = 0; //how many are on it rn
-
 void message_init(void)
 {
 
     DDRD |= 0xF0; // PD4-PD7 outputs (LCD data)
-    DDRB |= (1 << DDB0) | (1 << DDB1); // PB0 = RS, PB1 = EN outputs 
+    DDRB |= (1 << DDB3) | (1 << DDB4); // PB3 = RS, PB4 = EN outputs 
 	
 	//setup device and display a waiting message
     Lcd4_Init();

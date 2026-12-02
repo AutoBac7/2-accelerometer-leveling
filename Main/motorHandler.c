@@ -3,6 +3,7 @@
 #include <util/delay.h>
 #include <stdio.h>
 #include "motorHandler.h"
+#include "lcdHandler.h"
 
 static uint16_t pulse;
 
@@ -14,10 +15,10 @@ static inline uint16_t usToOCR(uint16_t pulse_us)
 
 void motor_init()
 {
-    PRR = (0<< PRTIM0) | (0 << PRTIM2); // Enable Timer0 and Timer2 for PWM generation
+    PRR = (0<< PRTIM1) ; // Enable Timer1
 
-    DDRB |= (1<<DDB2); // Set PB1 as output for PWM
-    DDRB |= (1<<DDB3); // Set PB2 as output for PWM
+    DDRB |= (1<<DDB1); // Set PB1 as output for PWM
+    DDRB |= (1<<DDB2); // Set PB2 as output for PWM
 
     // Sets the timers to off
     TCCR1B = 0;
@@ -25,8 +26,8 @@ void motor_init()
 
     TCNT1 = 0;                             /* start the first frame cleanly   */
     ICR1  = SERVO_TIMER_TOP;              /* TOP -> 20 ms period             */
-    OCR1A = SERVO_CENTRE_US;             /* both servos start centred       */
-    OCR1B = SERVO_CENTRE_US;
+    OCR1A = usToOCR(SERVO_CENTRE_US);             /* both servos start centred       */
+    OCR1B = usToOCR(SERVO_CENTRE_US);
 
     // Set Timer1 to Fast PWM mode, non-inverting, prescaler 8
     TCCR1A = (1 << COM1A1) | (1 << COM1B1) | (1 << WGM11);

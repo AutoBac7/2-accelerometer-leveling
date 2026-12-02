@@ -1,13 +1,14 @@
-#ifndef SERVO_H
-#define SERVO_H
+#ifndef MOTORHANDLER_H 
+#define MOTORHANDLER_H 
 
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdio.h>
 
+
 typedef enum {
-    SERVO_A = 0,    /* OC1A, PB1, Uno pin 9  */
-    SERVO_B = 1     /* OC1B, PB2, Uno pin 10 */
+    SERVO_x = 0,    // OC1A, PB1, Uno pin 9
+    SERVO_y = 1     // OC1B, PB2, Uno pin 10
 } servo_channel_t;
 
 
@@ -28,4 +29,4 @@ void servoSetAngle(servo_channel_t ch, int angle);
 // return the current angle for a given servo channel.
 uint16_t servoGetAngle(servo_channel_t ch);
 
-#endif /* SERVO_H */
+#endif // MOTORHANDLER_H 

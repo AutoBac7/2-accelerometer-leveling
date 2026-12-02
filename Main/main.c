@@ -8,14 +8,21 @@
 #include "lcdHandler.h"
 #include "axisHandler.h"
 #include "serialHandler.h"
+#include <avr/interrupt.h>
 
-int angleActual = 0; // Initialize the actual angle variable
+int angleError1 = 0; // Initialize the angle error variable
+int angleError2 = 0; // Initialize the second angle error variable
 int angleDesired = 0; // Initialize the desired angle variable
+int data1 = 0; // Initialize the first accelerometer data variable
+int data2 = 0; // Initialize the second accelerometer data variable
+int servoA = 0; // Initialize the servo A variable
+int servoB = 0; // Initialize the servo B variable
 
 ISR(TWI_vect) {
     // Handle I2C interrupt
     // This function will be called when an I2C event occurs
     // You can implement your I2C communication logic here
+    //Might remove
 }
 
 int main(void)
@@ -37,14 +44,29 @@ int main(void)
     initAxisHandler(0x1D, 0x1E); // Initialize the axis handler with the addresses of the two accelerometers
 
     while (1) {
+        
+        servoA = maths(SERVO_x); // Calculate the desired angle based on accelerometer data
+        servoB = maths(SERVO_y); // Calculate the desired angle based on accelerometer data
 
-        messageAng(angleActual); // Display the actual angle on the LCD
-        servoSetAngle(SERVO_A, angleActual); // Update the servo position based on the actual angle
-        servoSetAngle(SERVO_B, angleActual);
+        messageAng(angleDesired); // Display the actual angle on the LCD
+        servoSetAngle(SERVO_x, servoA); // Update the servo position based on the actual angle
+        servoSetAngle(SERVO_y, servoB); // Update the servo position based on the actual angle
 
     }
 
     return 0;
+}
+
+int maths(int servo){
+
+    if (servo == SERVO_x) {
+        angleError1 = 0;
+        return angleError1; // Return the actual angle for servo A
+    } else {
+        angleError2 = 0;
+        return angleError2; // Return the actual angle for servo B
+    }
+
 }
 
 
