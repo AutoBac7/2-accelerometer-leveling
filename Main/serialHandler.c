@@ -2,6 +2,7 @@
 
 #include <avr/io.h>
 #include <util/delay.h>
+#include <stdio.h>
 
 #define BAUD 9600 //Define baud rate, bits per second, serial monitor has too match
 #define UBRR_VALUE  ((F_CPU / (16UL * BAUD)) - 1)   //USART Baud Rate Register = 103 at 16 MHz

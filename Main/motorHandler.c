@@ -1,15 +1,12 @@
 #include <avr/io.h>
 #include <stdint.h>
 #include <util/delay.h>
-#include <util/atomic.h>
+#include <stdio.h>
 #include "servo.h"
 
 #define SERVO_TIMER_TOP 19999   // 50Hz frequency, 16MHz clock, prescaler 8
 #define SERVO_TICKS_PER_US 2u        // Each tick of the timer corresponds to 2 microseconds (16MHz / 8 prescaler)
 #define SERVO_CENTRE_US 1500u      // Centre position pulse width in microseconds
-
-void motor_init();
-void Servo(uint32_t angle);
 
 uint16_t pulse;
 
@@ -45,7 +42,7 @@ void motor_init()
     _delay_ms(500); // Wait for a second
 }
 
-void servoSetAngle(servo_channel_t ch, uint8_t angle)
+void servoSetAngle(servo_channel_t ch, uint16_t angle)
 {
     if (angle > SERVO_ANGLE_MAX_DEG) {
         angle = SERVO_ANGLE_MAX_DEG; // Clamp the angle to the maximum allowed value
@@ -64,7 +61,7 @@ void servoSetAngle(servo_channel_t ch, uint8_t angle)
     
 }
 
-uint8_t servoGetAngle(servo_channel_t ch){
+uint16_t servoGetAngle(servo_channel_t ch){
 
     uint16_t ocr;
     if (ch == SERVO_A) {
@@ -74,7 +71,7 @@ uint8_t servoGetAngle(servo_channel_t ch){
     }
 
     pulse = (ocr + 1) / SERVO_TICKS_PER_US; // Convert OCR value back to microseconds
-    uint8_t angle = (pulse - SERVO_MIN_US) * SERVO_ANGLE_MAX_DEG / (SERVO_MAX_US - SERVO_MIN_US);
+    uint16_t angle = (pulse - SERVO_MIN_US) * SERVO_ANGLE_MAX_DEG / (SERVO_MAX_US - SERVO_MIN_US);
     return angle;
 
 }

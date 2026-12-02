@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include <stdio.h>
 
 typedef enum {
     SERVO_A = 0,    /* OC1A, PB1, Uno pin 9  */
@@ -25,9 +26,9 @@ typedef enum {
 void servo_init(void);
 
 // Set the pulse width for a given servo channel in microseconds. The pulse width must be between SERVO_MIN_US and SERVO_MAX_US.
-void servoSetAngle(servo_channel_t ch, uint8_t angle);
+void servoSetAngle(servo_channel_t ch, uint16_t angle);
 
 // return the current pulse width for a given servo channel in microseconds.
-uint8_t servoGetAngle(servo_channel_t ch);
+uint16_t servoGetAngle(servo_channel_t ch);
 
 #endif /* SERVO_H */

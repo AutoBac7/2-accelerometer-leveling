@@ -1,7 +1,10 @@
 #include <avr/io.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <util/delay.h>
 #include <i2cmaster.h> 
+#include "axisHandler.h"
+#include "lcd.h"
 // here the maths for calculating the angle change of the board from the two Axeleromiters
 // inlcuded will be the I2C comunication between the two Axeleromiters and the main board
 #define 	I2C_READ 1
@@ -14,12 +17,12 @@ void initComms(int i2cFrequency) {
     TWBR = i2cFrequency; // Set the I2C clock frequency
     TWCR = (1 << TWEN) | (1 << TWIE) | (1 << TWEA); // Enable TWI (I2C) interface and interrupt
     if ( TWSR != 0xF8 ) { // Check if TWI is ready
-        message("I2C not ready"); // Display error message on LCD
+        messageTXT("I2C not ready"); // Display error message on LCD
         _delay_ms(1000); // Wait for a second
         initComms(i2cFrequency); // Retry initialization if not ready
     }
     i2c_init(); 
-    message("I2C ready");
+    messageTXT("I2C ready");
     _delay_ms(500); // Wait for a second
 }
 

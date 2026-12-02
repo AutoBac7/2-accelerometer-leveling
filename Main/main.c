@@ -1,5 +1,6 @@
 #include <avr/io.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <util/delay.h>
 
 #define F_CPU 16000000UL // Define the CPU frequency for delay calculations
@@ -21,7 +22,7 @@ int main(void)
     SREG |= (1 << SREG_I); // Enable global interrupts
     
     messageInit();
-    message("Press to start"); 
+    messageTXT("Press to start"); 
     while (1) {
         if (PIND & (1 << PIND2)) { // Check if the button is pressed
             break; // Exit the loop if the button is pressed
@@ -34,7 +35,7 @@ int main(void)
 
     while (1) {
 
-        message(angleActual); // Display the actual angle on the LCD
+        messageAng(&angleActual); // Display the actual angle on the LCD
         servoSetAngle(SERVO_A, angleActual); // Update the servo position based on the actual angle
         servoSetAngle(SERVO_B, angleActual);
 

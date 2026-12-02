@@ -18,6 +18,7 @@
 #define D3 eS_PORTD4
 
 #include "lcd.h"
+#include <stdio.h>
 
 #define LCD_COLS    16 //16 characters per column
 #define MAX_CHARS   32 //32 characters max
@@ -26,21 +27,6 @@ char buf[MAX_CHARS]; //max characters
 uint8_t len = 0; //how many are on it rn
 void show_message(const char *buf, uint8_t len); //Pointer to message and const means no changing
 void messageInit(void);
-void message(unsigned int *angle);
-
-
-void show_message(const char *buf, uint8_t len) //Pointer to message and const means no changing
-{
-    Lcd4_Clear(); //clearing the screen
-    _delay_ms(2); //clear command takes 1.6ms
-    Lcd4_Set_Cursor(1, 0);//Set cursor to the first character space
-
-    for (uint8_t i = 0; i < len; i++) { //when characters reaches 16 go to next line
-        if (i == LCD_COLS)
-            Lcd4_Set_Cursor(2, 0);
-        Lcd4_Write_Char(buf[i]);
-    }
-}
 
 void messageInit(void)
 {
@@ -57,8 +43,15 @@ void messageInit(void)
     Lcd4_Write_String("Waiting...");
 }
 
-void message(unsigned int *angle)
+void messageTXT(char *text)
 {
+    Lcd4_Clear();
+    _delay_ms(2);
+    Lcd4_Set_Cursor(1, 0);
+    Lcd4_Write_String(text);
+}
+
+void messageAng(int *angle){
     char text[17]; // Buffer for the string representation of the angle
     snprintf(text, sizeof(text), "Angle: %d", *angle);
     Lcd4_Write_String(text);
