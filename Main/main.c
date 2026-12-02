@@ -17,6 +17,7 @@ int data1 = 0; // Initialize the first accelerometer data variable
 int data2 = 0; // Initialize the second accelerometer data variable
 int servoA = 0; // Initialize the servo A variable
 int servoB = 0; // Initialize the servo B variable
+int maths(int servo); // Function prototype for the maths function
 
 ISR(TWI_vect) {
     // Handle I2C interrupt

@@ -4,8 +4,8 @@
 #define D5 eS_PORTD5
 #define D6 eS_PORTD6
 #define D7 eS_PORTD7
-#define RS eS_PORTB0
-#define EN eS_PORTB1
+#define RS eS_PORTB3
+#define EN eS_PORTB4
 
 //Dummy leftover definitions for the 8 pin version
 #define D0 eS_PORTD1

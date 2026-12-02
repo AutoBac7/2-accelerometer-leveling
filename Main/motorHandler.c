@@ -49,7 +49,7 @@ void servoSetAngle(servo_channel_t ch, int angle)
     pulse = SERVO_MIN_US + ((SERVO_MAX_US - SERVO_MIN_US) * angle) / SERVO_ANGLE_MAX_DEG;
     const uint16_t ocr = usToOCR(pulse);
 
-    if (ch == SERVO_A) {
+    if (ch == SERVO_x) {
         OCR1A = ocr;
     } else {
         OCR1B = ocr;
@@ -60,7 +60,7 @@ void servoSetAngle(servo_channel_t ch, int angle)
 uint16_t servoGetAngle(servo_channel_t ch){
 
     uint16_t ocr;
-    if (ch == SERVO_A) {
+    if (ch == SERVO_x) {
         ocr = OCR1A;
     } else {
         ocr = OCR1B;
