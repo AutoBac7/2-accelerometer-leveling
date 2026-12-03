@@ -26,12 +26,7 @@ int servoB = 0; // Initialize the servo B variable
 extern int xax1, xax2, yax1, yax2, zax1, zax2; // Y-axis reading from the first accelerometer
 int maths(int servo); // Function prototype for the maths function
 
-ISR(TWI_vect) {
-    // Handle I2C interrupt
-    // This function will be called when an I2C event occurs
-    // You can implement your I2C communication logic here
-    //Might remove
-}
+
 
 int main(void)
 {

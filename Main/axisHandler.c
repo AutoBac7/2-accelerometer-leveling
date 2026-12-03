@@ -1,6 +1,7 @@
 #include <avr/io.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <math.h>
 #include <util/delay.h>
 #include <i2cmaster.h> 
 #include "axisHandler.h"
@@ -10,6 +11,8 @@
 // inlcuded will be the I2C comunication between the two Axeleromiters and the main board
 
 static int x,y,z = 0;
+static int x1,y1,z1,x2,y2,z2 = 0;
+float angleError = 0.0f;
 Queue xax1, xax2, yax1, yax2, zax1, zax2 = {0};
 
 void init_Comms() {
@@ -43,7 +46,23 @@ void angleCalculation() {
     queue_enqueue(&xax2, x);
     queue_enqueue(&yax2, y);
     queue_enqueue(&zax2, z);
+
+    // Signed roll-angle difference between the two accelerometers, in degrees.
+    y2 = queue_dequeue(&yax2, &y2) ? y2 : 0;
+    z2 = queue_dequeue(&zax2, &z2) ? z2 : 0;
+    y1 = queue_dequeue(&yax1, &y1) ? y1 : 0;
+    z1 = queue_dequeue(&zax1, &z1) ? z1 : 0;
+
+    angleError = (atan2f((float)y2, (float)z2) -
+                  atan2f((float)y1, (float)z1)) * 57.2957795f;
+    if (angleError > 180.0f) angleError -= 360.0f;
+    else if (angleError < -180.0f) angleError += 360.0f;
 }
 
-
+ISR(TWI_vect) {
+    // Handle I2C interrupt
+    // This function will be called when an I2C event occurs
+    // You can implement your I2C communication logic here
+    //Might remove
+}
 
