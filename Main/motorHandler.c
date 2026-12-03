@@ -1,7 +1,3 @@
-#ifndef F_CPU
-#define F_CPU 16000000UL // 16 MHz clock, so _delay_ms() is the right length in this file
-#endif
-
 /*         //                                                           \\
           //                                                             \\
          //     this file holds and handles control of the servos         \\
@@ -11,6 +7,9 @@
           \\                                                             //           */
 
 
+#ifndef F_CPU
+#define F_CPU 16000000UL // 16 MHz clock, so _delay_ms() is the right length in this file
+#endif
 
 #include <avr/io.h>         
 #include <stdint.h>
@@ -48,25 +47,7 @@ void motor_init()
     // Set Timer1 to Fast PWM mode 14 (TOP = ICR1), non-inverting, prescaler 8
     TCCR1A = (1 << COM1A1) | (1 << COM1B1) | (1 << WGM11);
     TCCR1B |= (1<<WGM12) | (1<<WGM13) | (1<<CS11);
-
-
-    
 }
-                     // do i need this??
-                    //  probably not
-                   //   keeping in comments incase needed later
-
-/* void servoSetAngle(servo_channel_t ch, int angle)
-{
-    if (angle > (int)SERVO_ANGLE_MAX_DEG) {
-        angle = SERVO_ANGLE_MAX_DEG;              // Clamp the angle to the maximum allowed value
-    } else if (angle < 0) {
-        angle = 0;                              // Clamp the angle to the minimum allowed value
-    }
-
-    servoSetAngleTenths(ch, angle * 10);      // calls to convert to 10ths
-
-} */
 
                         // 32-bit maths: 4000 x 2700 does not fit in 16 bits.
                        //  so values / 10 this limits the need for 32 bit storage
@@ -93,6 +74,10 @@ void servoSetAngleTenths(servo_channel_t ch, int tenths)
     }
 }
 
+
+                               // keeping for testing
+                              //  may not be needed
+/* 
 uint8_t motor_frameReady(void)
 {
     // Timer1 sets TOV1 each time it reaches TOP, which is once every 20 ms
@@ -102,3 +87,4 @@ uint8_t motor_frameReady(void)
     }
     return 0;
 }
+*/

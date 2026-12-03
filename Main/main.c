@@ -1,3 +1,11 @@
+/*         //                                                                        \\
+          //                                                                          \\
+         //     This is the main.c File, it handles comunication between files         \\
+        //                     it is where the program starts                           \\
+        \\      the main loop is contained within, this is where things happen          //
+         \\                                                                            //
+          \\                                                                          //           */
+
 #define F_CPU 16000000UL          // Define the CPU frequency for delay calculations
 #define accel1Address 0x30       // I2C address of accelerometer A (LIS2DW12, SA0 tied low, 7-bit 0x18)
 #define accel2Address 0x32      // I2C address of accelerometer B (LIS2DW12, SA0 tied high, 7-bit 0x19)
@@ -79,8 +87,8 @@ int main(void)
     uart_flush();
 
     while (1) {
-        while (!motor_frameReady()) {        // run the loop once per 20 ms servo frame (50 Hz)
-            uart_service();                 // send serial characters while waiting
+        while (!motor_frameReady()) {         // run the loop once per 20 ms servo frame (50 Hz)
+             _delay_us(1);                   //  smallest delay
         }
 
         sensorStatus = angleCalculation();     // Read both accelerometers once and work out the tilt
