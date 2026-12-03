@@ -7,7 +7,8 @@
 #include "lcdHandler.h"
 // here the maths for calculating the angle change of the board from the two Axeleromiters
 // inlcuded will be the I2C comunication between the two Axeleromiters and the main board
-int x,y,z = 0;
+
+static int x,y,z = 0;
 int xax1, xax2, yax1, yax2, zax1, zax2 = 0;
 
 void init_Comms() {
@@ -15,20 +16,22 @@ void init_Comms() {
     messageTXT("I2C Ready"); // Display a message on the LCD indicating that I2C is ready
 }
 
-void initAxisHandler(int accel1Address, int accel2Address) {
-    
+void init_AxisHandler(int accel1Address, int accel2Address) {
+    delay_ms(100); // Delay to allow the accelerometers to power up
+
+
     // Initialize I2C communication with the accelerometers
     // Set up necessary registers and configurations for the accelerometers
 }
 
-void readAccelerometerData(axel_channel_t ch) {
+static void readAccelerometerData(axel_channel_t ch) {
     x = i2c_start(ch | I2C_READ); // Start I2C communication with the specified accelerometer
     y = i2c_readAck(); 
     z = i2c_readNak();
     i2c_stop();
 }
 
-int angleCalculation() {
+void angleCalculation() {
     //calculate the change in angle based on compairing the two axelerometers data
     //this will be done by using the x,y,z values from each axelerometer and
     readAccelerometerData(ax1);
@@ -39,10 +42,6 @@ int angleCalculation() {
     xax2 = x;
     yax2 = y;
     zax2 = z;
-
-
-    
-    return 0; // Placeholder return value
 }
 
 

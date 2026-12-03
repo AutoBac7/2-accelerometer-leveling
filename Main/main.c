@@ -1,4 +1,7 @@
 #define F_CPU 16000000UL // Define the CPU frequency for delay calculations
+#define accel1Address 0x1D // Define the I2C address for the first accelerometer
+#define accel2Address 0x1E // Define the I2C address for the second
+#define RAD_TO_DEG      57.29578f
 
 #include <avr/io.h>
 #include <stdint.h>
@@ -9,6 +12,9 @@
 #include "axisHandler.h"
 #include "serialHandler.h"
 #include <avr/interrupt.h>
+#include <math.h>
+
+
 
 int angleError1 = 0; // Initialize the angle error variable
 int angleError2 = 0; // Initialize the second angle error variable
@@ -17,6 +23,7 @@ int data1 = 0; // Initialize the first accelerometer data variable
 int data2 = 0; // Initialize the second accelerometer data variable
 int servoA = 0; // Initialize the servo A variable
 int servoB = 0; // Initialize the servo B variable
+extern int xax1, xax2, yax1, yax2, zax1, zax2; // Y-axis reading from the first accelerometer
 int maths(int servo); // Function prototype for the maths function
 
 ISR(TWI_vect) {
@@ -42,7 +49,7 @@ int main(void)
     }
     motor_init(); // Initialize the motor
     init_Comms(); // Initialize I2C communication
-    initAxisHandler(0x1D, 0x1E); // Initialize the axis handler with the addresses of the two accelerometers
+    init_AxisHandler(accel1Address, accel2Address); // Initialize the axis handler with the addresses of the two accelerometers
 
     while (1) {
         
@@ -59,6 +66,11 @@ int main(void)
 }
 
 int maths(int servo){
+
+    angleCalculation(); // Calculate the angle based on accelerometer data
+
+    // calculate the rotating vector from the two accelerometers data
+    
 
     if (servo == SERVO_x) {
         angleError1 = 0;

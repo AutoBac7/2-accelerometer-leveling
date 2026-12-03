@@ -15,4 +15,4 @@ void init_Comms();
 
 void initAxisHandler(int accel1Address, int accel2Address);
 
-int readAccelerometerData(axel_channel_t ch);
+void readAccelerometerData(axel_channel_t ch);
