@@ -20,7 +20,7 @@ void init_Comms() {
     messageTXT("I2C Ready"); // Display a message on the LCD indicating that I2C is ready
 }
 
-void init_AxisHandler(int ad1, int ad2) {
+uint8_t init_AxisHandler(int ad1, int ad2) {
     _delay_ms(100); // Delay to allow the accelerometers to power up
 
 

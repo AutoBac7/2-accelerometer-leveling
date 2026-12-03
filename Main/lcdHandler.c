@@ -19,7 +19,7 @@
 #include "lcdHandler.h"
 #include <stdio.h>
 
-void message_init(void)
+static void message_init(void)
 {
 
     DDRD |= 0xF0; // PD4-PD7 outputs (LCD data)

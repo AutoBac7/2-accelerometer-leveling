@@ -6,6 +6,7 @@
 #include <avr/io.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <util/delay.h>
 #include "motorHandler.h"
 #include "lcdHandler.h"
@@ -23,7 +24,7 @@ int data1 = 0; // Initialize the first accelerometer data variable
 int data2 = 0; // Initialize the second accelerometer data variable
 int servoA = 0; // Initialize the servo A variable
 int servoB = 0; // Initialize the servo B variable
-extern int xax1, xax2, yax1, yax2, zax1, zax2; // Y-axis reading from the first accelerometer
+extern Queue xax1, xax2, yax1, yax2, zax1, zax2; // Y-axis reading from the first accelerometer
 int maths(int servo); // Function prototype for the maths function
 
 

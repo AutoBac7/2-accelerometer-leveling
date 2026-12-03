@@ -9,6 +9,12 @@
 #define 	I2C_READ 1
 #define 	I2C_WRITE 0
 
+/* angleCalculation() return values (bit flags) */
+#define ACC_OK             0
+#define ACC_A_FAILED       1      // sensor A did not answer
+#define ACC_B_FAILED       2      // sensor B did not answer
+
+
 typedef enum {
     ax1 = 0011000,    // these should be the two axelerometers address on the I2C bus
     ax2 = 0011001     // 
