@@ -13,10 +13,10 @@ typedef enum {
 
 
 // Servo pulse configuration constants
-#define SERVO_TIMER_TOP 19999   // 50Hz frequency, 16MHz clock, prescaler 8
+#define SERVO_TIMER_TOP 39999u   // 50Hz frequency, 16MHz clock, prescaler 8
 #define SERVO_TICKS_PER_US 2u        // Each tick of the timer corresponds to 2 microseconds (16MHz / 8 prescaler)
 #define SERVO_CENTRE_US 1500u      // Centre position pulse width in microseconds
-#define SERVO_ANGLE_MAX_DEG  270
+#define SERVO_ANGLE_MAX_DEG  270u
 #define SERVO_MIN_US 500u          // Minimum pulse width in microseconds
 #define SERVO_MAX_US 2500u         // Maximum pulse width in microseconds
 

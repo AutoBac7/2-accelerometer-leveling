@@ -10,8 +10,8 @@
 // here the maths for calculating the angle change of the board from the two Axeleromiters
 // inlcuded will be the I2C comunication between the two Axeleromiters and the main board
 
-static int x,y,z = 0;
-static int x1,y1,z1,x2,y2,z2 = 0;
+static int16_t *x,*y,*z = 0;
+static int16_t x1,y1,z1,x2,y2,z2 = 0;
 float angleError = 0.0f;
 Queue xax1, xax2, yax1, yax2, zax1, zax2 = {0};
 
@@ -21,31 +21,40 @@ void init_Comms() {
 }
 
 void init_AxisHandler(int ad1, int ad2) {
-    delay_ms(100); // Delay to allow the accelerometers to power up
+    _delay_ms(100); // Delay to allow the accelerometers to power up
 
 
     // Initialize I2C communication with the accelerometers
     // Set up necessary registers and configurations for the accelerometers
 }
 
-static void readAccelerometerData(axel_channel_t ch) {
-    x = i2c_start(ch | I2C_READ); // Start I2C communication with the specified accelerometer
-    y = i2c_readAck(); 
-    z = i2c_readNak();
+static void readAccelerometerData(axel_channel_t ch, int16_t *x, int16_t *y, int16_t *z) {
+
+    uint8_t b[6];
+    if (i2c_start(ch + I2C_WRITE)) { i2c_stop(); return 1; } /* no ACK */
+    i2c_write(0x28);                       /* OUT_X_L, auto-increment */
+    i2c_rep_start(ch + I2C_READ);
+    for (uint8_t i = 0; i < 5; i++) b[i] = i2c_readAck();
+    b[5] = i2c_readNak();
     i2c_stop();
+    *x = (int16_t)((b[1] << 8) | b[0]) >> 2;   /* 14-bit */
+    *y = (int16_t)((b[3] << 8) | b[2]) >> 2;
+    *z = (int16_t)((b[5] << 8) | b[4]) >> 2;
+
+
 }
 
 void angleCalculation() {
     //calculate the change in angle based on compairing the two axelerometers data
     //this will be done by using the x,y,z values from each axelerometer and
-    readAccelerometerData(ax1);
-    queue_enqueue(&xax1, x);
-    queue_enqueue(&yax1, y);
-    queue_enqueue(&zax1, z);
-    readAccelerometerData(ax2);
-    queue_enqueue(&xax2, x);
-    queue_enqueue(&yax2, y);
-    queue_enqueue(&zax2, z);
+    readAccelerometerData(ax1,0,0,0);
+    queue_enqueue(&xax1, *x);
+    queue_enqueue(&yax1, *y);
+    queue_enqueue(&zax1, *z);
+    readAccelerometerData(ax2,0,0,0);
+    queue_enqueue(&xax2, *x);
+    queue_enqueue(&yax2, *y);
+    queue_enqueue(&zax2, *z);
 
     // Signed roll-angle difference between the two accelerometers, in degrees.
     y2 = queue_dequeue(&yax2, &y2) ? y2 : 0;

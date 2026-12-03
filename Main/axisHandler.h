@@ -18,8 +18,6 @@ void init_Comms();
 
 void init_AxisHandler(int ad1, int ad2);
 
-void readAccelerometerData(axel_channel_t ch);
-
 void angleCalculation();
 
 #endif /* AXISHANDLER_H */  

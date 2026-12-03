@@ -1,6 +1,6 @@
 #define F_CPU 16000000UL // Define the CPU frequency for delay calculations
-#define accel1Address 0x1D // Define the I2C address for the first accelerometer
-#define accel2Address 0x1E // Define the I2C address for the second
+#define accel1Address 0x30 // Define the I2C address for the first accelerometer
+#define accel2Address 0x32 // Define the I2C address for the second place holders
 #define RAD_TO_DEG      57.29578f
 
 #include <avr/io.h>
