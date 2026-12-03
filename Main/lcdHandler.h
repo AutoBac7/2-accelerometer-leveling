@@ -21,4 +21,8 @@ void messageAngles(int tiltX10, int tiltY10, int servoX, int servoY, const char 
 // Writes at most one changed character to the LCD (about 4 to 8 ms). Call once per control loop.
 void lcdTask(void);
 
+const char *statusText(void);
+
+void showSensorFault(uint8_t status);
+
 #endif /* LCDHANDLER_H */

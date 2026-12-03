@@ -16,8 +16,8 @@
 #define SERVO_X_DIR     (+1)           // set to -1 if Servo X makes the roll worse instead of better on the rig
 #define SERVO_Y_DIR     (+1)          // set to -1 if Servo Y makes the pitch worse instead of better on the rig
 #define RETRY_EVERY     50           // frames between attempts to restart a sensor that stopped answering (1 s)
-#define TEN_FLOAT          10.0f    // the servos are controlled in tenths of a degree, so 1350 = 135.0 degrees
-#define ZERO_FLOAT         0.0f
+#define TEN_FLOAT       10.0f       // the servos are controlled in tenths of a degree, so 1350 = 135.0 degrees
+#define ZERO_FLOAT      0.0f
 
 #include <avr/io.h>                  // Avr/io.h covers all the names of pins functions etc, of the AVRMEGA
 #include <stdint.h>                  // as well as including all the relevent libraries and header files to allow cross
@@ -40,24 +40,17 @@ int data2 = 0;        // Initialize the second accelerometer data variable
 int servoX = 0;      // Angle sent to Servo X in tenths of a degree (1350 = 135.0 = centre)
 int servoY = 0;     // Angle sent to Servo Y in tenths of a degree (1350 = 135.0 = centre)
 
-static uint8_t frame = 0;                                                    // counts frames up to DISPLAY_EVERY
-static uint8_t retry = 0;                                                   // counts frames up to RETRY_EVERY while a sensor is not answering
 extern sensorStatus;                                                       // result of the last angleCalculation()
 extern Queue xax1, xax2, yax1, yax2, zax1, zax2;                          // smoothing queues, defined in axisHandler.c
 int maths(int servo);                                                    // Function prototype for the maths function
 static float servoTrim[2] = {0.0f, 0.0f};                               // integral part: how far each servo has had to move to cancel the base's tilt
 static float servoPosition[2] = {SERVO_CENTRE_DEG, SERVO_CENTRE_DEG};  // where each servo is being sent
-static const char *statusText(void);
-static void showSensorFault(uint8_t status);
-
-
 
 int main(void)
 {
-
     PRR = (1 << PRTIM2) | (1 << PRTIM0) | (1 << PRTIM1) | (1 << PRTWI);   // Disable Timer2, Timer0, Timer1 and TWI to save power (motor_init and init_Comms turn theirs back on)
     SREG |= (1 << SREG_I);                                               // Enable global interrupts
-
+    
     uart_init();                               // Initialize UART for serial communication
     message_init();                           // Initialize the LCD message system
     messageTXT("Press to start");            // Indicates that the system is waiting for a button press to start
@@ -102,7 +95,7 @@ int main(void)
         reIntSens();        //calls the function to re-init if needed
         
         update(frame,angleError1,angleError2, servoX, servoY);  // calls the screen update in the LCD class
-        lcdTask();                                             // write one changed character to the LCD
+
     }
     return 0;
 }

@@ -29,8 +29,10 @@
 #include <stdio.h>
 #include <string.h>
 #include "axisHandler.h"
+#include <stdlib.h>
+#include "serialHandler.h"
 
-static uint8_t sensorStatus = ACC_OK;                                 // result of the last angleCalculation()
+uint8_t sensorStatus = ACC_OK;                                 // result of the last angleCalculation()
 static char lcdWant[2][LCD_COLS + 1]; // what the running screen should show
 static char lcdHave[2][LCD_COLS + 1]; // what is on the LCD now
 static uint8_t lcdScan = 0;           // next cell lcdTask() checks (0-15 row 1, 16-31 row 2)
@@ -115,6 +117,19 @@ void messageAngles(int tiltX10, int tiltY10, int servoX, int servoY, const char 
     memcpy(lcdWant[1], line, LCD_COLS);
 }
 
+void update(int frame, int angleError1, int angleError2, int servoA, int servoB){
+
+        if (++frame >= DISPLAY_EVERY) {
+            frame = 0;
+            messageAngles(angleError1, angleError2, (servoA + 5) / 10, (servoB + 5) / 10, statusText()); // Display the tilt on the LCD
+            dtostrf(angleError1 / 10.0, 1, 1, tx);
+            dtostrf(angleError2 / 10.0, 1, 1, ty);
+            snprintf(line, sizeof(line), "%s,%s,%d.%d,%d.%d,%s\r\n", tx, ty, servoA / 10, servoA % 10, servoB / 10, servoB % 10, statusText());
+        }
+        lcdTask(); // write one changed character to the LCD
+
+}
+
 void lcdTask(void)      // changes only the specified character.
 {
     uint8_t n;
@@ -136,18 +151,7 @@ void lcdTask(void)      // changes only the specified character.
     }
 }
 
-void update(int frame, int angleError1, int angleError2, int servoA, int servoB){
 
-        if (++frame >= DISPLAY_EVERY) {
-            frame = 0;
-            messageAngles(angleError1, angleError2, (servoA + 5) / 10, (servoB + 5) / 10, statusText()); // Display the tilt on the LCD
-            dtostrf(angleError1 / 10.0, 1, 1, tx);
-            dtostrf(angleError2 / 10.0, 1, 1, ty);
-            snprintf(line, sizeof(line), "%s,%s,%d.%d,%d.%d,%s\r\n", tx, ty, servoA / 10, servoA % 10, servoB / 10, servoB % 10, statusText());
-        }
-        lcdTask(); // write one changed character to the LCD
-
-}
 
 
 // Errors

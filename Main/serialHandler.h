@@ -25,8 +25,5 @@ void uart_flush(void);
 
 //errors
 
-const char *statusText(void);
-
-void showSensorFault(uint8_t status);
 
 #endif /* SERIALHANDLER_H */
