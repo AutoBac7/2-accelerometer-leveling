@@ -13,7 +13,7 @@
 #include "serialHandler.h"
 #include <avr/interrupt.h>
 #include <math.h>
-
+#include "qNodes.h"
 
 
 int angleError1 = 0; // Initialize the angle error variable
@@ -35,6 +35,7 @@ ISR(TWI_vect) {
 
 int main(void)
 {
+
     PRR = (1 << PRTIM2) | (1 << PRTIM0) | (1 << PRTIM1) | (1 << PRTWI); // Disable Timer2, Timer0, and Timer1 to save power
     SREG |= (1 << SREG_I); // Enable global interrupts
     
@@ -50,7 +51,8 @@ int main(void)
     motor_init(); // Initialize the motor
     init_Comms(); // Initialize I2C communication
     init_AxisHandler(accel1Address, accel2Address); // Initialize the axis handler with the addresses of the two accelerometers
-
+    Queue q;
+    queue_init(&q);
     while (1) {
         
         servoA = maths(SERVO_x); // Calculate the desired angle based on accelerometer data
