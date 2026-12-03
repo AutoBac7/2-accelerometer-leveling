@@ -1,29 +1,75 @@
-#include <avr/io.h>
-#include <util/delay.h>
-#include <i2cmaster.h> 
-#include "qNodes.h"
-
 #ifndef AXISHANDLER_H
 #define AXISHANDLER_H
-#define I2C_FREQUENCY 100000 // Define the I2C frequency (100 kHz)
-#define 	I2C_READ 1
-#define 	I2C_WRITE 0
 
-/* angleCalculation() return values (bit flags) */
-#define ACC_OK             0
-#define ACC_A_FAILED       1      // sensor A did not answer
-#define ACC_B_FAILED       2      // sensor B did not answer
+/*         //                                                                                             \\
+          //                                                                                               \\
+         //   This is the header file for the axis handler, this allows other files to call the functions   \\
+        //                                      contained within                                             \\
+        \\                                                                                                   //
+         \\                                                                                                 //
+          \\                                                                                               //           */
 
+
+                    // required Libraries and Header files
+#include <avr/io.h>
+#include <stdint.h>
+#include <util/delay.h>
+#include "i2cmaster.h"
+#include "qNodes.h"
+
+#define I2C_FREQUENCY 100000    // Define the I2C frequency (100 kHz), set in twimaster.c as SCL_CLOCK
+#define 	I2C_READ 1         //
+#define 	I2C_WRITE 0       // save us from magic numbers
 
 typedef enum {
-    ax1 = 0011000,    // these should be the two axelerometers address on the I2C bus
-    ax2 = 0011001     // 
+    ax1 = 0x30,         // accelerometer A: 7-bit address 0x18 (SA0 tied low) shifted left one bit
+    ax2 = 0x32         //  accelerometer B: 7-bit address 0x19 (SA0 tied high) shifted left one bit
 } axel_channel_t;
 
-void init_Comms();
+// registers used by LIS2DW12 needed by axisHandler.c
+#define LIS_WHO_AM_I       0x0F        // identity register
+#define LIS_WHO_AM_I_ID    0x44       //  always returns
+#define LIS_CTRL1          0x20      //   data rate and mode
+#define LIS_CTRL2          0x21     //    block data update and address auto-increment
+#define LIS_CTRL6          0x25    //     full scale
+#define LIS_OUT_X_L        0x28   //      first of the six output bytes (X, Y, Z, low byte first)
 
-void init_AxisHandler(int ad1, int ad2);
+#define LIS_CTRL1_100HZ_HP 0x54     // 100 Hz, high-performance mode (14-bit)
+#define LIS_CTRL2_BDU_INC  0x0C    // BDU = 1 (low/high bytes from the same sample), IF_ADD_INC = 1
+#define LIS_CTRL6_2G       0x00   // +-2 g full scale
 
-void angleCalculation();
+#define ACC_COUNTS_PER_G   4098.0f // 14-bit at +-2 g is 0.244 mg per count
 
-#endif /* AXISHANDLER_H */  
+                                      // 
+#define AVG_SAMPLES        2         //  moving-average length, held in the qNodes queues (must be < 10)
+#define PIVOT_FRACTION     0.5f     //   where the pivot is along the rod: 0 = at A, 1 = at B, 0.5 = centre
+#define AGREE_LIMIT_DEG    10.0f   //    A and B must agree on roll to within this, or a sensor is experiencing issues
+#define TRUST_MIN_G        0.85f  //     total acceleration must stay near 1 g for the tilt to be trusted
+#define TRUST_MAX_G        1.15f //      helps avoid large movements the system cant handle
+
+                                     // angleCalculation() return values, indicates health
+#define ACC_OK             0        // All good
+#define ACC_A_FAILED       1       //  sensor A did not answer
+#define ACC_B_FAILED       2      //   sensor B did not answer
+
+                                                       // Results of the last angleCalculation(), defined in axisHandler.c
+extern float angleError;                              //  roll seen by B minus roll seen by A, degrees (should be close to 0)
+extern float tiltX;                                  //   tilt of the rod about x (roll), degrees, corrected by Servo X
+extern float tiltY;                                 //    tilt of the rod about y (pitch), degrees, corrected by Servo Y
+extern uint8_t accelTrusted;                       //     1 when the total acceleration is close to 1 g (rod not being shaken)
+extern uint8_t sensorsAgree;                      //      1 when A and B agree on roll to within AGREE_LIMIT_DEG
+extern Queue xax1, xax2, yax1, yax2, zax1, zax2; //       last AVG_SAMPLES readings of each axis
+
+
+                        // Prototyping the functions
+void init_Comms(void);
+
+uint8_t init_AxisHandler(uint8_t ad1, uint8_t ad2);
+
+uint8_t angleCalculation(void);
+
+                        // static functions are not included as they cannot be accesed by other files.
+
+
+
+#endif /* AXISHANDLER_H */

@@ -1,12 +1,19 @@
-#define F_CPU 16000000UL // Define the CPU frequency for delay calculations
-#define accel1Address 0x30 // Define the I2C address for the first accelerometer
-#define accel2Address 0x32 // Define the I2C address for the second place holders
+#define F_CPU 16000000UL          // Define the CPU frequency for delay calculations
+#define accel1Address 0x30       // I2C address of accelerometer A (LIS2DW12, SA0 tied low, 7-bit 0x18)
+#define accel2Address 0x32      // I2C address of accelerometer B (LIS2DW12, SA0 tied high, 7-bit 0x19)
 #define RAD_TO_DEG      57.29578f
 
-#include <avr/io.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
+#define CONTROL_KP      1.0f             // proportional gain: servo degrees per degree of tilt, applied straight away
+#define CONTROL_KI      0.15f           // integral gain: share of the remaining tilt added to the servo every 20 ms frame
+#define SERVO_X_DIR     (+1)           // set to -1 if Servo X makes the roll worse instead of better on the rig
+#define SERVO_Y_DIR     (+1)          // set to -1 if Servo Y makes the pitch worse instead of better on the rig
+#define RETRY_EVERY     50           // frames between attempts to restart a sensor that stopped answering (1 s)
+#define TEN_FLOAT          10.0f    // the servos are controlled in tenths of a degree, so 1350 = 135.0 degrees
+#define ZERO_FLOAT         0.0f
+
+#include <avr/io.h>                  // Avr/io.h covers all the names of pins functions etc, of the AVRMEGA
+#include <stdint.h>                  // as well as including all the relevent libraries and header files to allow cross
+#include <stdio.h>                  //  file calling of functions.
 #include <util/delay.h>
 #include "motorHandler.h"
 #include "lcdHandler.h"
@@ -17,69 +24,129 @@
 #include "qNodes.h"
 
 
-int angleError1 = 0; // Initialize the angle error variable
-int angleError2 = 0; // Initialize the second angle error variable
-int angleDesired = 0; // Initialize the desired angle variable
-int data1 = 0; // Initialize the first accelerometer data variable
-int data2 = 0; // Initialize the second accelerometer data variable
-int servoA = 0; // Initialize the servo A variable
-int servoB = 0; // Initialize the servo B variable
-extern Queue xax1, xax2, yax1, yax2, zax1, zax2; // Y-axis reading from the first accelerometer
-int maths(int servo); // Function prototype for the maths function
+int angleError1 = 0;      // Tilt error about x (roll) in tenths of a degree, corrected by Servo X
+int angleError2 = 0;     // Tilt error about y (pitch) in tenths of a degree, corrected by Servo Y
+int angleDesired = 0;   // Desired tilt of the platform in degrees (0 = level)
+int data1 = 0;         // Initialize the first accelerometer data variable
+int data2 = 0;        // Initialize the second accelerometer data variable
+int servoX = 0;      // Angle sent to Servo X in tenths of a degree (1350 = 135.0 = centre)
+int servoY = 0;     // Angle sent to Servo Y in tenths of a degree (1350 = 135.0 = centre)
+
+static uint8_t frame = 0;                                                    // counts frames up to DISPLAY_EVERY
+static uint8_t retry = 0;                                                   // counts frames up to RETRY_EVERY while a sensor is not answering
+extern sensorStatus;                                                       // result of the last angleCalculation()
+extern Queue xax1, xax2, yax1, yax2, zax1, zax2;                          // smoothing queues, defined in axisHandler.c
+int maths(int servo);                                                    // Function prototype for the maths function
+static float servoTrim[2] = {0.0f, 0.0f};                               // integral part: how far each servo has had to move to cancel the base's tilt
+static float servoPosition[2] = {SERVO_CENTRE_DEG, SERVO_CENTRE_DEG};  // where each servo is being sent
+static const char *statusText(void);
+static void showSensorFault(uint8_t status);
 
 
 
 int main(void)
 {
 
-    PRR = (1 << PRTIM2) | (1 << PRTIM0) | (1 << PRTIM1) | (1 << PRTWI); // Disable Timer2, Timer0, and Timer1 to save power
-    SREG |= (1 << SREG_I); // Enable global interrupts
-    
-    uart_init(); // Initialize UART for serial communication
-    message_init();
-    messageTXT("Press to start"); 
+    PRR = (1 << PRTIM2) | (1 << PRTIM0) | (1 << PRTIM1) | (1 << PRTWI);   // Disable Timer2, Timer0, Timer1 and TWI to save power (motor_init and init_Comms turn theirs back on)
+    SREG |= (1 << SREG_I);                                               // Enable global interrupts
+
+    uart_init();                               // Initialize UART for serial communication
+    message_init();                           // Initialize the LCD message system
+    messageTXT("Press to start");            // Indicates that the system is waiting for a button press to start
     while (1) {
-        if (PIND & (1 << PIND3)) { // Check if the button is pressed
-            break; // Exit the loop if the button is pressed
+        if (PIND & (1 << PIND3)) {           // Check if the button is pressed (PD3 needs an external pull-down)
+            _delay_ms(20);                  // wait out the contact bounce
+            if (PIND & (1 << PIND3)) {     //compairs the button state again to ensure it is still pressed, debounce
+                break;                    // Exit the loop if the button is still pressed
+            }
         }
-        // could have LEDS flash or something here to indicate waiting for button press
     }
-    motor_init(); // Initialize the motor
-    init_Comms(); // Initialize I2C communication
-    init_AxisHandler(accel1Address, accel2Address); // Initialize the axis handler with the addresses of the two accelerometers
-    Queue q;
-    queue_init(&q);
+    messageTXT("Starting Motors");
+    motor_init();                               // Initialize the motor
+    messageTXT("Motors ready");                // indicates the motors Initialized
+    _delay_ms(500);                           // Wait for half second so the previous message can be read
+    messageTXT("I2C Starting");              //indicating that the I2C communication is about to start
+    init_Comms();                           // Initialize I2C communication
+    messageTXT("I2C Ready");               // Display a message on the LCD indicating that I2C is ready
+    _delay_ms(500);                       // Wait for another half second
+    sensorStatus = init_AxisHandler(accel1Address, accel2Address);  // Initialize the axis handler with the addresses of the two accelerometers
+    /////////////////////////////////////////
+    messageTXT("Sensors OK");
+
+    _delay_ms(500);
+
+    uart_print("Start Up Finished\r\ntiltX,tiltY,servoX,servoY,status\r\n");
+    uart_flush();
+
     while (1) {
+        while (!motor_frameReady()) {        // run the loop once per 20 ms servo frame (50 Hz)
+            uart_service();                 // send serial characters while waiting
+        }
+
+        sensorStatus = angleCalculation();     // Read both accelerometers once and work out the tilt
+
+        servoX = maths(SERVO_x);             // Calculate the desired angle based on accelerometer data
+        servoY = maths(SERVO_y);            // Calculate the desired angle based on accelerometer data
+
+        servoSetAngleTenths(SERVO_x, servoX);    // Update the servo position based on the actual angle
+        servoSetAngleTenths(SERVO_y, servoY);   // Update the servo position based on the actual angle
+
+        reIntSens();        //calls the function to re-init if needed
         
-        servoA = maths(SERVO_x); // Calculate the desired angle based on accelerometer data
-        servoB = maths(SERVO_y); // Calculate the desired angle based on accelerometer data
-
-        messageAng(angleDesired); // Display the actual angle on the LCD
-        servoSetAngle(SERVO_x, servoA); // Update the servo position based on the actual angle
-        servoSetAngle(SERVO_y, servoB); // Update the servo position based on the actual angle
-
+        update(frame,angleError1,angleError2, servoX, servoY);  // calls the screen update in the LCD class
+        lcdTask();                                             // write one changed character to the LCD
     }
-
     return 0;
 }
 
 int maths(int servo){
 
-    angleCalculation(); // Calculate the angle based on accelerometer data
-
-    // calculate the rotating vector from the two accelerometers data
-    
+    // the tilt of the platform about this servo's axis, from both accelerometers blended at the pivot
+    float tilt = (servo == SERVO_x) ? tiltX : tiltY;
+    float error = tilt - (float)angleDesired;
+    int direction = (servo == SERVO_x) ? SERVO_X_DIR : SERVO_Y_DIR;
 
     if (servo == SERVO_x) {
-        angleError1 = 0;
-        return angleError1; // Return the actual angle for servo A
+        angleError1 = (int)lroundf(error * TEN_FLOAT);
     } else {
-        angleError2 = 0;
-        return angleError2; // Return the actual angle for servo B
+        angleError2 = (int)lroundf(error * TEN_FLOAT);
+    }
+
+        // Only move when both sensors answered, agree with each other, and the platform is not being shaken.
+       // Otherwise hold the servo where it is.
+    if (sensorStatus == ACC_OK && sensorsAgree && accelTrusted) {
+          // PI control. The integral part (servoTrim) adds a share of the tilt every frame, so it keeps
+         // growing until the tilt is gone and ends up exactly cancelling the base's tilt.
+        // The proportional part reacts to a new tilt straight away, without waiting for the trim to build up.
+        servoTrim[servo] += CONTROL_KI * error;
+        if (servoTrim[servo] > (float)SERVO_CENTRE_DEG) servoTrim[servo] = (float)SERVO_CENTRE_DEG;   // stop it winding up
+        if (servoTrim[servo] < -(float)SERVO_CENTRE_DEG) servoTrim[servo] = -(float)SERVO_CENTRE_DEG; // past the servo's range
+        servoPosition[servo] = (float)SERVO_CENTRE_DEG - direction * (CONTROL_KP * error + servoTrim[servo]);
+    }
+
+    if (servoPosition[servo] < ZERO_FLOAT) servoPosition[servo] = ZERO_FLOAT;
+    if (servoPosition[servo] > (float)SERVO_ANGLE_MAX_DEG) servoPosition[servo] = (float)SERVO_ANGLE_MAX_DEG;
+
+    return (int)lroundf(servoPosition[servo] * TEN_FLOAT); // Return the new angle for this servo, in tenths of a degree
+
+}
+
+void sensFail(){
+
+    while (sensorStatus != ACC_OK) {                              // keep trying until both accelerometers answer
+        showSensorFault(sensorStatus);                           // shows the specific problem
+        _delay_ms(1000);                                        // waits before re-initialising the sensors
+        sensorStatus = init_AxisHandler(accel1Address, accel2Address);
     }
 
 }
 
+void reIntSens(){
+
+    if (sensorStatus != ACC_OK && ++retry >= RETRY_EVERY) {         // Resets faulty sensors
+            retry = 0;
+            init_AxisHandler(accel1Address, accel2Address);         // a sensor that lost power needs setting up again
+        }
 
 
-
+}
