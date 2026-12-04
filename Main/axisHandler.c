@@ -5,15 +5,7 @@
         \\                                                                                                   //
          \\                                                                                                 //
           \\                                                                                               //           */
-
-#ifndef F_CPU
-#define F_CPU 16000000UL    // 16 MHz clock, so _delay_ms() is the right length in this file
-#endif
-
-#define RAD_TO_DEG      57.29578f
-#define FULL_TURN 360.0f
-#define HALF_TURN 180.0f
-                     
+                    // required Libraries and Header files
 #include <avr/io.h>
 #include <avr/interrupt.h>
 #include <stdint.h>
@@ -22,7 +14,6 @@
 #include <util/delay.h>
 #include "i2cmaster.h"
 #include "axisHandler.h"
-#include "lcdHandler.h"
 #include "qNodes.h"
 
 static uint8_t addrA = ax1, addrB = ax2;                    // I2C addresses, set by init_AxisHandler()
@@ -35,7 +26,7 @@ uint8_t accelTrusted = 0;
 uint8_t sensorsAgree = 0;
 Queue xax1, xax2, yax1, yax2, zax1, zax2 = {0};         // using the custom Queue to store the history of the data
 
-// Write one Axeleromiters register. Returns 0 on success, 1 if the sensor did not answer. 
+        // Write one Axeleromiters register. Returns 0 on success, 1 if the sensor did not answer. 
 static uint8_t axWrite(uint8_t addr, uint8_t reg, uint8_t value) {
     if (i2c_start(addr + I2C_WRITE)) {        // asks the I2C bus
         i2c_stop();                          //  stops the I2C message
@@ -46,8 +37,7 @@ static uint8_t axWrite(uint8_t addr, uint8_t reg, uint8_t value) {
     i2c_stop();
     return 0;                            // lets the system know that there was an answer
 }
-
-// Read one Axeleromiters register. Returns 0 on success, 1 if the sensor did not answer.
+        // Read one Axeleromiters register. Returns 0 on success, 1 if the sensor did not answer.
 static uint8_t axRead(uint8_t addr, uint8_t reg, uint8_t *value) {
     if (i2c_start(addr + I2C_WRITE)) {  // asks to read the Slave
         i2c_stop();                    //  stops the read request
@@ -59,7 +49,6 @@ static uint8_t axRead(uint8_t addr, uint8_t reg, uint8_t *value) {
     i2c_stop();
     return 0;                       //returns to the system answer recorded
 }
-
         // Check the sensor is an Axeleromiter, then switch it on: 100 Hz, 14-bit, +-2 g.
        //  the check is redundant as there are no other I2C devices.
 static uint8_t setupAccelerometer(uint8_t addr) {
@@ -72,27 +61,24 @@ static uint8_t setupAccelerometer(uint8_t addr) {
     axWrite(addr, LIS_CTRL1, LIS_CTRL1_100HZ_HP);    // the sensor powers up switched off until this
     return 0;
 }
-
+        // First Initial set up of the I2C
 void init_Comms() {
     PRR &= ~(1 << PRTWI);    // main() switches the TWI off in PRR, so switch it back on first
     i2c_init();             //  Initialize I2C communication
-
 }
-
+        // First set up of the I2C communication with the accelerometers
 uint8_t init_AxisHandler(uint8_t ad1, uint8_t ad2) {
     uint8_t status = ACC_OK;
     _delay_ms(100);      // Delay to allow the accelerometers to power up
 
-    addrA = ad1;
-    addrB = ad2;
-
+    addrA = ad1;    //needed later
+    addrB = ad2;   //
     // Empty the smoothing queues, in case this is a retry
     queue_clear(&xax1); queue_clear(&yax1); queue_clear(&zax1);
     queue_clear(&xax2); queue_clear(&yax2); queue_clear(&zax2);
     queue_init(&xax1); queue_init(&yax1); queue_init(&zax1);
     queue_init(&xax2); queue_init(&yax2); queue_init(&zax2);
     sumX1 = sumY1 = sumZ1 = sumX2 = sumY2 = sumZ2 = 0;
-
      // Initialize I2C communication with the accelerometers
     //  Set up necessary registers and configurations for the accelerometers
     if (setupAccelerometer(addrA)) status |= ACC_A_FAILED;
@@ -102,7 +88,6 @@ uint8_t init_AxisHandler(uint8_t ad1, uint8_t ad2) {
 
 // Read X, Y and Z in one 6-byte burst. Returns 0 on success, 1 if the sensor did not answer or is switched off.
 static uint8_t readAccelerometerData(uint8_t addr, int16_t *x, int16_t *y, int16_t *z) {
-
     uint8_t b[6];
     if (i2c_start(addr + I2C_WRITE)) { i2c_stop(); return 1; } // no ACK 
     i2c_write(LIS_OUT_X_L);                // OUT_X_L, auto-increment 
@@ -117,7 +102,6 @@ static uint8_t readAccelerometerData(uint8_t addr, int16_t *x, int16_t *y, int16
         return 1; // all zero: the sensor lost power and woke up switched off, so it needs setting up again
     }
     return 0;
-
 }
 
 //Add a reading to an axis queue and return the average of the last AVG_SAMPLES readings.
@@ -134,11 +118,10 @@ static int16_t smooth(Queue *q, int32_t *sum, int16_t sample) {
     }
     return (int16_t)(*sum / (int32_t)q->length);
 }
-
-uint8_t angleCalculation() {
       // calculate the change in angle based on compairing the two axelerometers data
      //  this will be done by using the x,y,z values from each axelerometer and
     //   blending them at the pivot, which cancels the platform's own swinging
+uint8_t angleCalculation() {
     int16_t x, y, z;
     uint8_t status = ACC_OK;
 
@@ -160,13 +143,11 @@ uint8_t angleCalculation() {
         accelTrusted = 0;        // keep the last angles, but do not act on them
         return status;          //  breaks the function to return a failed state, no action taken
     }
-
      // What a sensor at the pivot would read: A + p(B - A), in g.
     //  The platforms's own rotation adds equal and opposite readings either side of the pivot, so they cancel.
     float fx = ((float)x1 + PIVOT_FRACTION * (float)(x2 - x1)) / ACC_COUNTS_PER_G;
     float fy = ((float)y1 + PIVOT_FRACTION * (float)(y2 - y1)) / ACC_COUNTS_PER_G;
     float fz = ((float)z1 + PIVOT_FRACTION * (float)(z2 - z1)) / ACC_COUNTS_PER_G;
-
     // Tilt from the direction of gravity, in degrees
     tiltX = atan2f(fy, fz) * RAD_TO_DEG;                           // roll, about x
     tiltY = atan2f(-fx, sqrtf(fy * fy + fz * fz)) * RAD_TO_DEG;   //  pitch, about y
@@ -175,7 +156,6 @@ uint8_t angleCalculation() {
     // Only trust the tilt when the platforms is not being shaken (total close to 1 g)
     float total = sqrtf(fx * fx + fy * fy + fz * fz);
     accelTrusted = (total > TRUST_MIN_G && total < TRUST_MAX_G);
-
      // Signed roll-angle difference between the two accelerometers, in degrees.
     //  Both are on the same rigid platforms, so this stays near 0, until the sensor drifts, around 70' per hour.
     angleError = (atan2f((float)y2, (float)z2) -

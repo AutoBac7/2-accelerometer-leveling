@@ -5,9 +5,6 @@
         \\                  this was done manually                         //
          \\                                                               //
           \\                                                             //           */
-
-
-
 #include <stdlib.h>
 #include "qNodes.h"
 #define QUEUE_MAX_LENGTH 10
@@ -21,19 +18,16 @@ void queue_init(Queue *queue)
 	queue->rear = NULL;
 	queue->length = 0;
 }
-
 										// checks if the queue is empty, helps avoid null value issues
 int queue_is_empty(const Queue *queue)
 {
 	return queue == NULL || queue->length == 0;
 }
-
 										// same but if the queue is full
 int queue_is_full(const Queue *queue)
 {
 	return queue != NULL && queue->length >= QUEUE_MAX_LENGTH;
 }
-
 						 // Returns 1 on success; returns 0 if full or allocation fails.
 						//  Queues are FIFO as such are perfect for handling this type of data managment
 					   //   this is used to add values to the queue
@@ -61,7 +55,6 @@ int queue_enqueue(Queue *queue, int value)
 	queue->length++;
 	return 1;
 }
-
 						 // Returns 1 on success; returns 0 if empty or value is NULL.
 						//  Takes the oldest value from the queue, or pops the oldest value
 int queue_dequeue(Queue *queue, int *value)

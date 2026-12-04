@@ -16,20 +16,15 @@
 #include <util/delay.h>
 #include <stdio.h>
 #include "motorHandler.h"
-#include "lcdHandler.h"
-
 
                     //private variables for this class only
 static uint16_t pulse;
-
-
                      // used to convert from micro seconds to timer1 compair regesters
                     //  made writting the code simpler, adds unnecessary overhead
 static uint16_t usToOCR(uint16_t pulse_us)
 {
     return (uint16_t)(pulse_us * SERVO_TICKS_PER_US - 1u);
 }
-
                     // one time set up of the motors, called once at the start
 void motor_init()
 {
@@ -48,7 +43,6 @@ void motor_init()
     TCCR1A = (1 << COM1A1) | (1 << COM1B1) | (1 << WGM11);
     TCCR1B |= (1<<WGM12) | (1<<WGM13) | (1<<CS11);
 }
-
                         // 32-bit maths: 4000 x 2700 does not fit in 16 bits.
                        //  so values / 10 this limits the need for 32 bit storage
 void servoSetAngleTenths(servo_channel_t ch, int tenths)
@@ -58,14 +52,11 @@ void servoSetAngleTenths(servo_channel_t ch, int tenths)
     } else if (tenths < 0) {
         tenths = 0; // Clamp to the minimum allowed value
     }
-
         // Work in timer ticks (0.5 us) so a 0.1 degree change still moves the pulse.
-       
     const uint16_t spanTicks = (SERVO_MAX_US - SERVO_MIN_US) * SERVO_TICKS_PER_US;     // 4000 ticks
     const uint16_t ocr = usToOCR(SERVO_MIN_US) +
         (uint16_t)(((uint32_t)spanTicks * (uint16_t)tenths) / (SERVO_ANGLE_MAX_DEG * 10u));
     pulse = (ocr + 1u) / SERVO_TICKS_PER_US;
-
                         // sets the compare register for servo_x and y, allowing timer 1 to do both
     if (ch == SERVO_x) {
         OCR1A = ocr;
@@ -73,11 +64,8 @@ void servoSetAngleTenths(servo_channel_t ch, int tenths)
         OCR1B = ocr;
     }
 }
-
-
                                // keeping for testing
                               //  may not be needed
-/* 
 uint8_t motor_frameReady(void)
 {
     // Timer1 sets TOV1 each time it reaches TOP, which is once every 20 ms
@@ -87,4 +75,3 @@ uint8_t motor_frameReady(void)
     }
     return 0;
 }
-*/

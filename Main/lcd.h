@@ -32,6 +32,17 @@
 #define eS_PORTD6 36
 #define eS_PORTD7 37
 
+#define D0 eS_PORTD1
+#define D1 eS_PORTD2
+#define D2 eS_PORTD3
+#define D3 eS_PORTD4
+#define D4 eS_PORTD4
+#define D5 eS_PORTD5
+#define D6 eS_PORTD6
+#define D7 eS_PORTD7
+#define RS eS_PORTB3
+#define EN eS_PORTB4
+
 // #ifndef D0
 // #define D0 eS_PORTA0
 // #define D1 eS_PORTA1

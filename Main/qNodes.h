@@ -36,5 +36,4 @@ int queue_dequeue(Queue *queue, int *value);
 
 void queue_clear(Queue *queue);
 
-
 #endif /* QNODES_H */

@@ -27,16 +27,11 @@ typedef enum {
 
 // Configure timer 1 for fast PWM, Pins PB1 and PB2, 50Hz frequency, 16MHz clock, prescaler 8
 void motor_init(void);
-
-// Set the angle for a given servo channel in degrees. The angle is clamped to 0 to SERVO_ANGLE_MAX_DEG.
-void servoSetAngle(servo_channel_t ch, int angle);
-
- // Same as servoSetAngle, in tenths of a degree (1352 = 135.2 degrees). Timer1 can move the pulse in
+// Same as servoSetAngle, in tenths of a degree (1352 = 135.2 degrees). Timer1 can move the pulse in
 // 0.5 us steps, which is about 0.07 degrees, so whole degrees would waste most of its resolution.
 void servoSetAngleTenths(servo_channel_t ch, int tenths);
-
    // Returns 1 once at the start of each 20 ms servo frame, otherwise 0. Used to run the control loop at 50 Hz.
   // may be removed but keeping it for now, just in case
- //uint8_t motor_frameReady(void);
+uint8_t motor_frameReady(void);
 
 #endif // MOTORHANDLER_H

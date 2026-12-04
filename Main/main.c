@@ -6,6 +6,8 @@
          \\                                                                            //
           \\                                                                          //           */
 
+
+
 #define F_CPU 16000000UL          // Define the CPU frequency for delay calculations
 #define accel1Address 0x30       // I2C address of accelerometer A (LIS2DW12, SA0 tied low, 7-bit 0x18)
 #define accel2Address 0x32      // I2C address of accelerometer B (LIS2DW12, SA0 tied high, 7-bit 0x19)
@@ -19,18 +21,16 @@
 #define TEN_FLOAT       10.0f       // the servos are controlled in tenths of a degree, so 1350 = 135.0 degrees
 #define ZERO_FLOAT      0.0f
 
-#include <avr/io.h>                  // Avr/io.h covers all the names of pins functions etc, of the AVRMEGA
-#include <stdint.h>                  // as well as including all the relevent libraries and header files to allow cross
-#include <stdio.h>                  //  file calling of functions.
-#include <util/delay.h>
-#include "motorHandler.h"
-#include "lcdHandler.h"
-#include "axisHandler.h"
-#include "serialHandler.h"
-#include <avr/interrupt.h>
+#include <avr/io.h>                  // Avr/io.h covers all the names of pins functions etc, of the AVRMEGA             
+#include <util/delay.h>             // as well as including all the relevent libraries and header files to allow cross     
+#include <avr/interrupt.h>         //  file calling of functions.
 #include <math.h>
-#include "qNodes.h"
-
+#include "axisHandler.h"
+#include "i2cmaster.h"
+#include "lcdHandler.h"
+#include "motorHandler.h"    
+#include "qNodes.h"      
+#include "serialHandler.h" 
 
 int angleError1 = 0;      // Tilt error about x (roll) in tenths of a degree, corrected by Servo X
 int angleError2 = 0;     // Tilt error about y (pitch) in tenths of a degree, corrected by Servo Y
@@ -40,17 +40,18 @@ int data2 = 0;        // Initialize the second accelerometer data variable
 int servoX = 0;      // Angle sent to Servo X in tenths of a degree (1350 = 135.0 = centre)
 int servoY = 0;     // Angle sent to Servo Y in tenths of a degree (1350 = 135.0 = centre)
 
-extern sensorStatus;                                                       // result of the last angleCalculation()
-extern Queue xax1, xax2, yax1, yax2, zax1, zax2;                          // smoothing queues, defined in axisHandler.c
+extern uint8_t sensorStatus;                                               // result of the last angleCalculation()
 int maths(int servo);                                                    // Function prototype for the maths function
+void reIntSens(void);
 static float servoTrim[2] = {0.0f, 0.0f};                               // integral part: how far each servo has had to move to cancel the base's tilt
 static float servoPosition[2] = {SERVO_CENTRE_DEG, SERVO_CENTRE_DEG};  // where each servo is being sent
+uint8_t frame = 0;
+uint8_t retry = 0;
 
 int main(void)
 {
     PRR = (1 << PRTIM2) | (1 << PRTIM0) | (1 << PRTIM1) | (1 << PRTWI);   // Disable Timer2, Timer0, Timer1 and TWI to save power (motor_init and init_Comms turn theirs back on)
     SREG |= (1 << SREG_I);                                               // Enable global interrupts
-    
     uart_init();                               // Initialize UART for serial communication
     message_init();                           // Initialize the LCD message system
     messageTXT("Press to start");            // Indicates that the system is waiting for a button press to start
