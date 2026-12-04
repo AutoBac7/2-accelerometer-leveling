@@ -1,21 +1,21 @@
 Archive member included to satisfy reference by file (symbol)
 
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(addsf3.o)
-                              C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o (__subsf3)
+                              C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o (__subsf3)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(addsf3x.o)
                               C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(addsf3.o) (__addsf3x)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(atan2.o)
-                              C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o (atan2f)
+                              C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o (atan2f)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(atan.o)
                               C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(atan2.o) (atanf)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(cmpsf2.o)
-                              C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o (__ltsf2)
+                              C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o (__ltsf2)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(divsf3.o)
-                              C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o (__divsf3)
+                              C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o (__divsf3)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(divsf3x.o)
                               C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(divsf3.o) (__divsf3x)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(floatsisf.o)
-                              C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o (__floatsisf)
+                              C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o (__floatsisf)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_cmp.o)
                               C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(cmpsf2.o) (__fp_cmp)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_inf.o)
@@ -35,17 +35,17 @@ C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_zero.o)
                               C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(addsf3x.o) (__fp_zero)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(gesf2.o)
-                              C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o (__gtsf2)
+                              C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o (__gtsf2)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(inverse.o)
                               C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(atan.o) (__inversef)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(lround.o)
-                              C:\Users\Josep\AppData\Local\Temp\cc3j0867.o (lroundf)
+                              C:\Users\Josep\AppData\Local\Temp\ccWumpgV.o (lroundf)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(mulsf3.o)
-                              C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o (__mulsf3)
+                              C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o (__mulsf3)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(mulsf3x.o)
                               C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(atan.o) (__mulsf3x)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(sqrt.o)
-                              C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o (sqrtf)
+                              C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o (sqrtf)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(square.o)
                               C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(atan.o) (squaref)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_mpack.o)
@@ -53,31 +53,31 @@ C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_norm2.o)
                               C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(sqrt.o) (__fp_norm2)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
-                              C:\Users\Josep\AppData\Local\Temp\ccrn3J0d.o (__umulhisi3)
+                              C:\Users\Josep\AppData\Local\Temp\ccAzgmlR.o (__umulhisi3)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
-                              C:\Users\Josep\AppData\Local\Temp\ccBWfa67.o (__divmodhi4)
+                              C:\Users\Josep\AppData\Local\Temp\ccovnt54.o (__divmodhi4)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
-                              C:\Users\Josep\AppData\Local\Temp\ccrn3J0d.o (__udivmodsi4)
+                              C:\Users\Josep\AppData\Local\Temp\ccAzgmlR.o (__udivmodsi4)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
-                              C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o (__divmodsi4)
+                              C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o (__divmodsi4)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
                               C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(floatsisf.o) (__negsi2)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
-                              C:\Users\Josep\AppData\Local\Temp\ccBWfa67.o (__tablejump2__)
+                              C:\Users\Josep\AppData\Local\Temp\ccovnt54.o (__tablejump2__)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
-                              C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o (__do_copy_data)
+                              C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o (__do_copy_data)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
-                              C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o (__do_clear_bss)
+                              C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o (__do_clear_bss)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
                               C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o) (__udivmodhi4)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(ftostrf.o)
-                              C:\Users\Josep\AppData\Local\Temp\ccBWfa67.o (dtostrf)
+                              C:\Users\Josep\AppData\Local\Temp\ccovnt54.o (dtostrf)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(malloc.o)
-                              C:\Users\Josep\AppData\Local\Temp\ccvwU0ul.o (malloc)
+                              C:\Users\Josep\AppData\Local\Temp\ccuyJmbO.o (malloc)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(memset.o)
-                              C:\Users\Josep\AppData\Local\Temp\ccBWfa67.o (memset)
+                              C:\Users\Josep\AppData\Local\Temp\ccovnt54.o (memset)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(snprintf.o)
-                              C:\Users\Josep\AppData\Local\Temp\ccBWfa67.o (snprintf)
+                              C:\Users\Josep\AppData\Local\Temp\ccovnt54.o (snprintf)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(vfprintf_std.o)
                               C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(snprintf.o) (vfprintf)
 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(ftoa_prf.o)
@@ -124,13 +124,13 @@ Linker script and memory map
 
 Address of section .data set to 0x800100
 LOAD C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5/crtatmega328p.o
-LOAD C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o
-LOAD C:\Users\Josep\AppData\Local\Temp\ccBWfa67.o
-LOAD C:\Users\Josep\AppData\Local\Temp\cc3j0867.o
-LOAD C:\Users\Josep\AppData\Local\Temp\ccrn3J0d.o
-LOAD C:\Users\Josep\AppData\Local\Temp\ccvwU0ul.o
-LOAD C:\Users\Josep\AppData\Local\Temp\cczdr64x.o
-LOAD C:\Users\Josep\AppData\Local\Temp\cczskYAQ.o
+LOAD C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o
+LOAD C:\Users\Josep\AppData\Local\Temp\ccovnt54.o
+LOAD C:\Users\Josep\AppData\Local\Temp\ccWumpgV.o
+LOAD C:\Users\Josep\AppData\Local\Temp\ccAzgmlR.o
+LOAD C:\Users\Josep\AppData\Local\Temp\ccuyJmbO.o
+LOAD C:\Users\Josep\AppData\Local\Temp\ccmudWCP.o
+LOAD C:\Users\Josep\AppData\Local\Temp\ccUTv7hW.o
 LOAD C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a
 START GROUP
 LOAD C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a
@@ -238,7 +238,7 @@ END GROUP
 .rela.plt
  *(.rela.plt)
 
-.text           0x00000000     0x2ca4
+.text           0x00000000     0x2cbc
  *(.vectors)
  .vectors       0x00000000       0x68 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5/crtatmega328p.o
                 0x00000000                __vector_default
@@ -325,11 +325,11 @@ END GROUP
                 0x000000a2                __vector_16
                 0x000000a2                __vector_18
                 0x000000a2                __vector_20
- .text          0x000000a6      0x758 C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o
+ .text          0x000000a6      0x758 C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o
                 0x000002e8                init_Comms
                 0x000002f6                init_AxisHandler
                 0x000003ec                angleCalculation
- .text          0x000007fe      0x830 C:\Users\Josep\AppData\Local\Temp\ccBWfa67.o
+ .text          0x000007fe      0x830 C:\Users\Josep\AppData\Local\Temp\ccovnt54.o
                 0x000008e0                pinChange
                 0x000009ba                Lcd8_Port
                 0x00000a0c                Lcd8_Cmd
@@ -356,29 +356,29 @@ END GROUP
                 0x00000e9a                statusText
                 0x00000ed4                update
                 0x00000ff6                showSensorFault
- .text          0x0000102e      0x224 C:\Users\Josep\AppData\Local\Temp\cc3j0867.o
+ .text          0x0000102e      0x224 C:\Users\Josep\AppData\Local\Temp\ccWumpgV.o
                 0x0000102e                maths
                 0x000011fe                sensFail
                 0x0000122c                reIntSens
- .text          0x00001252       0xb2 C:\Users\Josep\AppData\Local\Temp\ccrn3J0d.o
+ .text          0x00001252       0xb2 C:\Users\Josep\AppData\Local\Temp\ccAzgmlR.o
                 0x00001252                motor_init
                 0x000012a2                servoSetAngleTenths
                 0x000012f4                motor_frameReady
- .text          0x00001304      0x138 C:\Users\Josep\AppData\Local\Temp\ccvwU0ul.o
+ .text          0x00001304      0x138 C:\Users\Josep\AppData\Local\Temp\ccuyJmbO.o
                 0x00001304                queue_init
                 0x00001318                queue_is_empty
                 0x0000132e                queue_is_full
                 0x00001346                queue_enqueue
                 0x000013b6                queue_dequeue
                 0x0000140a                queue_clear
- .text          0x0000143c       0xa6 C:\Users\Josep\AppData\Local\Temp\cczdr64x.o
+ .text          0x0000143c       0xa6 C:\Users\Josep\AppData\Local\Temp\ccmudWCP.o
                 0x0000143c                uart_init
                 0x00001454                uart_rx
                 0x00001462                uart_tx
                 0x00001470                uart_service
                 0x0000149e                uart_print
                 0x000014ce                uart_flush
- .text          0x000014e2       0xfe C:\Users\Josep\AppData\Local\Temp\cczskYAQ.o
+ .text          0x000014e2       0xfe C:\Users\Josep\AppData\Local\Temp\ccUTv7hW.o
                 0x000014e2                i2c_init
                 0x000014ee                i2c_start
                 0x00001534                i2c_start_wait
@@ -440,310 +440,310 @@ END GROUP
  .text          0x000015e0        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
                 0x000015e0                        . = ALIGN (0x2)
  *(.text.*)
- .text.startup  0x000015e0      0x13e C:\Users\Josep\AppData\Local\Temp\cc3j0867.o
+ .text.startup  0x000015e0      0x156 C:\Users\Josep\AppData\Local\Temp\ccWumpgV.o
                 0x000015e0                main
  .text.avr-libc.fplib
-                0x0000171e        0xe C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(addsf3.o)
-                0x0000171e                __subsf3
-                0x00001720                __addsf3
+                0x00001736        0xe C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(addsf3.o)
+                0x00001736                __subsf3
+                0x00001738                __addsf3
  .text.avr-libc.fplib
-                0x0000172c       0xcc C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(addsf3x.o)
-                0x0000174e                __addsf3x
+                0x00001744       0xcc C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(addsf3x.o)
+                0x00001766                __addsf3x
  .text.avr-libc.fplib
-                0x000017f8       0x86 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(atan2.o)
-                0x0000181e                atan2f
-                0x0000181e                atan2
+                0x00001810       0x86 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(atan2.o)
+                0x00001836                atan2f
+                0x00001836                atan2
  .text.avr-libc.fplib
-                0x0000187e       0x5e C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(atan.o)
-                0x0000187e                atanf
-                0x0000187e                atan
+                0x00001896       0x5e C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(atan.o)
+                0x00001896                atanf
+                0x00001896                atan
  .text.avr-libc.fplib
-                0x000018dc        0xa C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(cmpsf2.o)
-                0x000018dc                __nesf2
-                0x000018dc                __eqsf2
-                0x000018dc                __cmpsf2
-                0x000018dc                __ltsf2
-                0x000018dc                __lesf2
+                0x000018f4        0xa C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(cmpsf2.o)
+                0x000018f4                __nesf2
+                0x000018f4                __eqsf2
+                0x000018f4                __cmpsf2
+                0x000018f4                __ltsf2
+                0x000018f4                __lesf2
  .text.avr-libc.fplib
-                0x000018e6        0x8 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(divsf3.o)
-                0x000018e6                __divsf3
+                0x000018fe        0x8 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(divsf3.o)
+                0x000018fe                __divsf3
  .text.avr-libc.fplib
-                0x000018ee       0xdc C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(divsf3x.o)
-                0x0000190e                __divsf3x
-                0x00001914                __divsf3_pse
+                0x00001906       0xdc C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(divsf3x.o)
+                0x00001926                __divsf3x
+                0x0000192c                __divsf3_pse
  .text.avr-libc.fplib
-                0x000019ca       0x70 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(floatsisf.o)
-                0x000019ca                __floatunsisf
-                0x000019ce                __floatsisf
+                0x000019e2       0x70 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(floatsisf.o)
+                0x000019e2                __floatunsisf
+                0x000019e6                __floatsisf
  .text.avr-libc.fplib
-                0x00001a3a       0x48 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_cmp.o)
-                0x00001a3a                __fp_cmp
+                0x00001a52       0x48 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_cmp.o)
+                0x00001a52                __fp_cmp
  .text.avr-libc.fplib
-                0x00001a82        0xc C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_inf.o)
-                0x00001a82                __fp_inf
+                0x00001a9a        0xc C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_inf.o)
+                0x00001a9a                __fp_inf
  .text.avr-libc.fplib
-                0x00001a8e        0x6 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_nan.o)
-                0x00001a8e                __fp_nan
+                0x00001aa6        0x6 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_nan.o)
+                0x00001aa6                __fp_nan
  .text.avr-libc.fplib
-                0x00001a94       0x4e C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_powser.o)
-                0x00001a94                __fp_powser
+                0x00001aac       0x4e C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_powser.o)
+                0x00001aac                __fp_powser
  .text.avr-libc.fplib
-                0x00001ae2        0xe C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_pscA.o)
-                0x00001ae2                __fp_pscA
+                0x00001afa        0xe C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_pscA.o)
+                0x00001afa                __fp_pscA
  .text.avr-libc.fplib
-                0x00001af0        0xe C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_pscB.o)
-                0x00001af0                __fp_pscB
+                0x00001b08        0xe C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_pscB.o)
+                0x00001b08                __fp_pscB
  .text.avr-libc.fplib
-                0x00001afe       0x22 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_round.o)
-                0x00001afe                __fp_round
+                0x00001b16       0x22 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_round.o)
+                0x00001b16                __fp_round
  .text.avr-libc.fplib
-                0x00001b20       0x44 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_split3.o)
-                0x00001b20                __fp_split3
-                0x00001b30                __fp_splitA
+                0x00001b38       0x44 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_split3.o)
+                0x00001b38                __fp_split3
+                0x00001b48                __fp_splitA
  .text.avr-libc.fplib
-                0x00001b64        0xe C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_zero.o)
-                0x00001b64                __fp_zero
-                0x00001b66                __fp_szero
+                0x00001b7c        0xe C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_zero.o)
+                0x00001b7c                __fp_zero
+                0x00001b7e                __fp_szero
  .text.avr-libc.fplib
-                0x00001b72        0xa C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(gesf2.o)
-                0x00001b72                __gesf2
-                0x00001b72                __gtsf2
+                0x00001b8a        0xa C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(gesf2.o)
+                0x00001b8a                __gesf2
+                0x00001b8a                __gtsf2
  .text.avr-libc.fplib
-                0x00001b7c       0x10 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(inverse.o)
-                0x00001b7c                __inversef
+                0x00001b94       0x10 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(inverse.o)
+                0x00001b94                __inversef
  .text.avr-libc.fplib
-                0x00001b8c       0x5c C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(lround.o)
-                0x00001b8c                lround
-                0x00001b8c                lroundf
+                0x00001ba4       0x5c C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(lround.o)
+                0x00001ba4                lround
+                0x00001ba4                lroundf
  .text.avr-libc.fplib
-                0x00001be8        0x8 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(mulsf3.o)
-                0x00001be8                __mulsf3
+                0x00001c00        0x8 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(mulsf3.o)
+                0x00001c00                __mulsf3
  .text.avr-libc.fplib
-                0x00001bf0       0xd2 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(mulsf3x.o)
-                0x00001c0e                __mulsf3x
-                0x00001c14                __mulsf3_pse
+                0x00001c08       0xd2 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(mulsf3x.o)
+                0x00001c26                __mulsf3x
+                0x00001c2c                __mulsf3_pse
  .text.avr-libc.fplib
-                0x00001cc2       0x8c C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(sqrt.o)
-                0x00001cce                sqrtf
-                0x00001cce                sqrt
+                0x00001cda       0x8c C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(sqrt.o)
+                0x00001ce6                sqrtf
+                0x00001ce6                sqrt
  .text.avr-libc.fplib
-                0x00001d4e        0x8 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(square.o)
-                0x00001d4e                squaref
-                0x00001d4e                square
+                0x00001d66        0x8 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(square.o)
+                0x00001d66                squaref
+                0x00001d66                square
  .text.avr-libc.fplib
-                0x00001d56       0x1c C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_mpack.o)
-                0x00001d56                __fp_mpack
-                0x00001d5a                __fp_mpack_finite
+                0x00001d6e       0x1c C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_mpack.o)
+                0x00001d6e                __fp_mpack
+                0x00001d72                __fp_mpack_finite
  .text.avr-libc.fplib
-                0x00001d72        0xe C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_norm2.o)
-                0x00001d72                __fp_norm2
+                0x00001d8a        0xe C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(fp_norm2.o)
+                0x00001d8a                __fp_norm2
  .text.libgcc.mul
-                0x00001d80       0x1e C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
-                0x00001d80                __umulhisi3
+                0x00001d98       0x1e C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
+                0x00001d98                __umulhisi3
  .text.libgcc.div
-                0x00001d9e        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
- .text.libgcc   0x00001d9e        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
+                0x00001db6        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
+ .text.libgcc   0x00001db6        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
  .text.libgcc.prologue
-                0x00001d9e        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
+                0x00001db6        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
  .text.libgcc.builtins
-                0x00001d9e        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
+                0x00001db6        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
  .text.libgcc.fmul
-                0x00001d9e        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
+                0x00001db6        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
  .text.libgcc.fixed
-                0x00001d9e        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
+                0x00001db6        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_umulhisi3.o)
  .text.libgcc.mul
-                0x00001d9e        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
+                0x00001db6        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
  .text.libgcc.div
-                0x00001d9e       0x28 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
-                0x00001d9e                _div
-                0x00001d9e                __divmodhi4
- .text.libgcc   0x00001dc6        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
+                0x00001db6       0x28 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
+                0x00001db6                _div
+                0x00001db6                __divmodhi4
+ .text.libgcc   0x00001dde        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
  .text.libgcc.prologue
-                0x00001dc6        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
+                0x00001dde        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
  .text.libgcc.builtins
-                0x00001dc6        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
+                0x00001dde        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
  .text.libgcc.fmul
-                0x00001dc6        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
+                0x00001dde        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
  .text.libgcc.fixed
-                0x00001dc6        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
+                0x00001dde        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodhi4.o)
  .text.libgcc.mul
-                0x00001dc6        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
+                0x00001dde        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
  .text.libgcc.div
-                0x00001dc6       0x44 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
-                0x00001dc6                __udivmodsi4
- .text.libgcc   0x00001e0a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
+                0x00001dde       0x44 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
+                0x00001dde                __udivmodsi4
+ .text.libgcc   0x00001e22        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
  .text.libgcc.prologue
-                0x00001e0a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
+                0x00001e22        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
  .text.libgcc.builtins
-                0x00001e0a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
+                0x00001e22        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
  .text.libgcc.fmul
-                0x00001e0a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
+                0x00001e22        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
  .text.libgcc.fixed
-                0x00001e0a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
+                0x00001e22        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodsi4.o)
  .text.libgcc.mul
-                0x00001e0a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
+                0x00001e22        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
  .text.libgcc.div
-                0x00001e0a       0x2e C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
-                0x00001e0a                __divmodsi4
- .text.libgcc   0x00001e38        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
+                0x00001e22       0x2e C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
+                0x00001e22                __divmodsi4
+ .text.libgcc   0x00001e50        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
  .text.libgcc.prologue
-                0x00001e38        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
+                0x00001e50        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
  .text.libgcc.builtins
-                0x00001e38        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
+                0x00001e50        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
  .text.libgcc.fmul
-                0x00001e38        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
+                0x00001e50        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
  .text.libgcc.fixed
-                0x00001e38        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
+                0x00001e50        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_divmodsi4.o)
  .text.libgcc.mul
-                0x00001e38        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
+                0x00001e50        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
  .text.libgcc.div
-                0x00001e38       0x10 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
-                0x00001e38                __negsi2
- .text.libgcc   0x00001e48        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
+                0x00001e50       0x10 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
+                0x00001e50                __negsi2
+ .text.libgcc   0x00001e60        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
  .text.libgcc.prologue
-                0x00001e48        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
+                0x00001e60        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
  .text.libgcc.builtins
-                0x00001e48        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
+                0x00001e60        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
  .text.libgcc.fmul
-                0x00001e48        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
+                0x00001e60        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
  .text.libgcc.fixed
-                0x00001e48        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
+                0x00001e60        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_negsi2.o)
  .text.libgcc.mul
-                0x00001e48        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
+                0x00001e60        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
  .text.libgcc.div
-                0x00001e48        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
- .text.libgcc   0x00001e48        0xc C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
-                0x00001e48                __tablejump2__
+                0x00001e60        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
+ .text.libgcc   0x00001e60        0xc C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
+                0x00001e60                __tablejump2__
  .text.libgcc.prologue
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
  .text.libgcc.builtins
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
  .text.libgcc.fmul
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
  .text.libgcc.fixed
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_tablejump2.o)
  .text.libgcc.mul
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.div
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
- .text.libgcc   0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+ .text.libgcc   0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.prologue
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.builtins
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.fmul
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.fixed
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.mul
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
  .text.libgcc.div
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
- .text.libgcc   0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
+ .text.libgcc   0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
  .text.libgcc.prologue
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
  .text.libgcc.builtins
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
  .text.libgcc.fmul
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
  .text.libgcc.fixed
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_clear_bss.o)
  .text.libgcc.mul
-                0x00001e54        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00001e6c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.div
-                0x00001e54       0x28 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
-                0x00001e54                __udivmodhi4
- .text.libgcc   0x00001e7c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00001e6c       0x28 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00001e6c                __udivmodhi4
+ .text.libgcc   0x00001e94        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.prologue
-                0x00001e7c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00001e94        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.builtins
-                0x00001e7c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00001e94        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.fmul
-                0x00001e7c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00001e94        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.fixed
-                0x00001e7c        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00001e94        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.avr-libc
-                0x00001e7c       0x30 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(ftostrf.o)
-                0x00001e7c                dtostrf
-                0x00001e7c                ftostrf
+                0x00001e94       0x30 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(ftostrf.o)
+                0x00001e94                dtostrf
+                0x00001e94                ftostrf
  .text.avr-libc
-                0x00001eac      0x238 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(malloc.o)
-                0x00001eac                malloc
-                0x00001fd8                free
+                0x00001ec4      0x238 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(malloc.o)
+                0x00001ec4                malloc
+                0x00001ff0                free
  .text.avr-libc
-                0x000020e4        0xe C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(memset.o)
-                0x000020e4                memset
+                0x000020fc        0xe C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(memset.o)
+                0x000020fc                memset
  .text.avr-libc
-                0x000020f2       0x64 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(snprintf.o)
-                0x000020f2                snprintf
+                0x0000210a       0x64 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(snprintf.o)
+                0x0000210a                snprintf
  .text.vfprintf
-                0x00002156      0x3b6 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(vfprintf_std.o)
-                0x00002156                vfprintf
+                0x0000216e      0x3b6 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(vfprintf_std.o)
+                0x0000216e                vfprintf
  .text.avr-libc
-                0x0000250c      0x296 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(ftoa_prf.o)
-                0x0000250c                dtoa_prf
-                0x0000250c                ftoa_prf
+                0x00002524      0x296 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(ftoa_prf.o)
+                0x00002524                dtoa_prf
+                0x00002524                ftoa_prf
  .text.avr-libc
-                0x000027a2      0x1b0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(ftoa_engine.o)
-                0x000027a2                __ftoa_engine
+                0x000027ba      0x1b0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(ftoa_engine.o)
+                0x000027ba                __ftoa_engine
  .text.avr-libc
-                0x00002952       0x16 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(strnlen_P.o)
-                0x00002952                strnlen_P
+                0x0000296a       0x16 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(strnlen_P.o)
+                0x0000296a                strnlen_P
  .text.avr-libc
-                0x00002968       0x16 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(strnlen.o)
-                0x00002968                strnlen
+                0x00002980       0x16 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(strnlen.o)
+                0x00002980                strnlen
  .text.avr-libc
-                0x0000297e       0x60 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(fputc.o)
-                0x0000297e                fputc
+                0x00002996       0x60 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(fputc.o)
+                0x00002996                fputc
  .text.avr-libc
-                0x000029de       0xbc C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(ultoa_invert.o)
-                0x000029de                __ultoa_invert
+                0x000029f6       0xbc C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(ultoa_invert.o)
+                0x000029f6                __ultoa_invert
  .text.libgcc.mul
-                0x00002a9a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+                0x00002ab2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.div
-                0x00002a9a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
- .text.libgcc   0x00002a9a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+                0x00002ab2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+ .text.libgcc   0x00002ab2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.prologue
-                0x00002a9a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+                0x00002ab2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.builtins
-                0x00002a9a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+                0x00002ab2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.fmul
-                0x00002a9a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+                0x00002ab2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.fixed
-                0x00002a9a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+                0x00002ab2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.mul
-                0x00002a9a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_prologue.o)
+                0x00002ab2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_prologue.o)
  .text.libgcc.div
-                0x00002a9a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_prologue.o)
- .text.libgcc   0x00002a9a        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_prologue.o)
+                0x00002ab2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_prologue.o)
+ .text.libgcc   0x00002ab2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_prologue.o)
  .text.libgcc.prologue
-                0x00002a9a       0x38 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_prologue.o)
-                0x00002a9a                __prologue_saves__
+                0x00002ab2       0x38 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_prologue.o)
+                0x00002ab2                __prologue_saves__
  .text.libgcc.builtins
-                0x00002ad2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_prologue.o)
+                0x00002aea        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_prologue.o)
  .text.libgcc.fmul
-                0x00002ad2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_prologue.o)
+                0x00002aea        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_prologue.o)
  .text.libgcc.fixed
-                0x00002ad2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_prologue.o)
+                0x00002aea        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_prologue.o)
  .text.libgcc.mul
-                0x00002ad2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
+                0x00002aea        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
  .text.libgcc.div
-                0x00002ad2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
- .text.libgcc   0x00002ad2        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
+                0x00002aea        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
+ .text.libgcc   0x00002aea        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
  .text.libgcc.prologue
-                0x00002ad2       0x36 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
-                0x00002ad2                __epilogue_restores__
+                0x00002aea       0x36 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
+                0x00002aea                __epilogue_restores__
  .text.libgcc.builtins
-                0x00002b08        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
+                0x00002b20        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
  .text.libgcc.fmul
-                0x00002b08        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
+                0x00002b20        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
  .text.libgcc.fixed
-                0x00002b08        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
-                0x00002b08                        . = ALIGN (0x2)
+                0x00002b20        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_epilogue.o)
+                0x00002b20                        . = ALIGN (0x2)
  *(.fini9)
- .fini9         0x00002b08        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
-                0x00002b08                _exit
-                0x00002b08                exit
+ .fini9         0x00002b20        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+                0x00002b20                _exit
+                0x00002b20                exit
  *(.fini9)
  *(.fini8)
  *(.fini8)
@@ -762,35 +762,35 @@ END GROUP
  *(.fini1)
  *(.fini1)
  *(.fini0)
- .fini0         0x00002b08        0x4 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
+ .fini0         0x00002b20        0x4 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/avr5\libgcc.a(_exit.o)
  *(.fini0)
  *(.hightext)
  *(.hightext*)
  *(.progmemx)
  *(.progmemx.*)
  .progmemx.gcc_fplib.atan
-                0x00002b0c       0x2d C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(atan.o)
+                0x00002b24       0x2d C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(atan.o)
  .progmemx.gcc_stdlib.ftoa_engine
-                0x00002b39       0xfa C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(ftoa_engine.o)
-                0x00002c34                        . = ALIGN (0x2)
- *fill*         0x00002c33        0x1 
+                0x00002b51       0xfa C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(ftoa_engine.o)
+                0x00002c4c                        . = ALIGN (0x2)
+ *fill*         0x00002c4b        0x1 
  *(.jumptables)
  *(.jumptables*)
  .jumptables.gcc.pinChange
-                0x00002c34       0x70 C:\Users\Josep\AppData\Local\Temp\ccBWfa67.o
-                0x00002ca4                        _etext = .
+                0x00002c4c       0x70 C:\Users\Josep\AppData\Local\Temp\ccovnt54.o
+                0x00002cbc                        _etext = .
 
-.data           0x00800100      0x168 load address 0x00002ca4
+.data           0x00800100      0x168 load address 0x00002cbc
                 0x00800100                        PROVIDE (__data_start = .)
  *(.data)
  .data          0x00800100        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5/crtatmega328p.o
- .data          0x00800100        0x2 C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o
- .data          0x00800102        0x1 C:\Users\Josep\AppData\Local\Temp\ccBWfa67.o
- .data          0x00800103        0x8 C:\Users\Josep\AppData\Local\Temp\cc3j0867.o
- .data          0x0080010b        0x0 C:\Users\Josep\AppData\Local\Temp\ccrn3J0d.o
- .data          0x0080010b        0x0 C:\Users\Josep\AppData\Local\Temp\ccvwU0ul.o
- .data          0x0080010b        0x0 C:\Users\Josep\AppData\Local\Temp\cczdr64x.o
- .data          0x0080010b        0x0 C:\Users\Josep\AppData\Local\Temp\cczskYAQ.o
+ .data          0x00800100        0x2 C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o
+ .data          0x00800102        0x1 C:\Users\Josep\AppData\Local\Temp\ccovnt54.o
+ .data          0x00800103        0x8 C:\Users\Josep\AppData\Local\Temp\ccWumpgV.o
+ .data          0x0080010b        0x0 C:\Users\Josep\AppData\Local\Temp\ccAzgmlR.o
+ .data          0x0080010b        0x0 C:\Users\Josep\AppData\Local\Temp\ccuyJmbO.o
+ .data          0x0080010b        0x0 C:\Users\Josep\AppData\Local\Temp\ccmudWCP.o
+ .data          0x0080010b        0x0 C:\Users\Josep\AppData\Local\Temp\ccUTv7hW.o
  .data          0x0080010b        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(addsf3.o)
  .data          0x0080010b        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(addsf3x.o)
  .data          0x0080010b        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(atan2.o)
@@ -850,10 +850,10 @@ END GROUP
  *(.rodata)
  *(.rodata*)
  .rodata.str1.1
-                0x00800111      0x156 C:\Users\Josep\AppData\Local\Temp\ccBWfa67.o
+                0x00800111      0x156 C:\Users\Josep\AppData\Local\Temp\ccovnt54.o
                                  0xd5 (size before relaxing)
  .rodata.str1.1
-                0x00800267        0x0 C:\Users\Josep\AppData\Local\Temp\cc3j0867.o
+                0x00800267        0x0 C:\Users\Josep\AppData\Local\Temp\ccWumpgV.o
                                  0x84 (size before relaxing)
  *(.gnu.linkonce.r*)
                 0x00800268                        . = ALIGN (0x2)
@@ -865,7 +865,7 @@ END GROUP
                 0x00800268                        PROVIDE (__bss_start = .)
  *(.bss)
  .bss           0x00800268        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5/crtatmega328p.o
- .bss           0x00800268       0x54 C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o
+ .bss           0x00800268       0x54 C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o
                 0x00800268                zax2
                 0x0080026e                zax1
                 0x00800274                yax2
@@ -877,12 +877,12 @@ END GROUP
                 0x0080028e                tiltY
                 0x00800292                tiltX
                 0x00800296                angleError
- .bss           0x008002bc       0x7e C:\Users\Josep\AppData\Local\Temp\ccBWfa67.o
+ .bss           0x008002bc       0x7e C:\Users\Josep\AppData\Local\Temp\ccovnt54.o
                 0x008002bc                ty
                 0x008002c4                tx
                 0x008002cc                line
                 0x008002f4                sensorStatus
- .bss           0x0080033a       0x18 C:\Users\Josep\AppData\Local\Temp\cc3j0867.o
+ .bss           0x0080033a       0x18 C:\Users\Josep\AppData\Local\Temp\ccWumpgV.o
                 0x0080033a                retry
                 0x0080033b                frame
                 0x0080033c                servoY
@@ -892,10 +892,10 @@ END GROUP
                 0x00800344                angleDesired
                 0x00800346                angleError2
                 0x00800348                angleError1
- .bss           0x00800352        0x0 C:\Users\Josep\AppData\Local\Temp\ccrn3J0d.o
- .bss           0x00800352        0x0 C:\Users\Josep\AppData\Local\Temp\ccvwU0ul.o
- .bss           0x00800352       0x42 C:\Users\Josep\AppData\Local\Temp\cczdr64x.o
- .bss           0x00800394        0x0 C:\Users\Josep\AppData\Local\Temp\cczskYAQ.o
+ .bss           0x00800352        0x0 C:\Users\Josep\AppData\Local\Temp\ccAzgmlR.o
+ .bss           0x00800352        0x0 C:\Users\Josep\AppData\Local\Temp\ccuyJmbO.o
+ .bss           0x00800352       0x42 C:\Users\Josep\AppData\Local\Temp\ccmudWCP.o
+ .bss           0x00800394        0x0 C:\Users\Josep\AppData\Local\Temp\ccUTv7hW.o
  .bss           0x00800394        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(addsf3.o)
  .bss           0x00800394        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(addsf3x.o)
  .bss           0x00800394        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libm.a(atan2.o)
@@ -952,8 +952,8 @@ END GROUP
  *(.bss*)
  *(COMMON)
                 0x00800398                        PROVIDE (__bss_end = .)
-                0x00002ca4                        __data_load_start = LOADADDR (.data)
-                0x00002e0c                        __data_load_end = (__data_load_start + SIZEOF (.data))
+                0x00002cbc                        __data_load_start = LOADADDR (.data)
+                0x00002e24                        __data_load_end = (__data_load_start + SIZEOF (.data))
 
 .noinit         0x00800398        0x0
                 [!provide]                        PROVIDE (__noinit_start = .)
@@ -1000,19 +1000,19 @@ END GROUP
 
 .comment        0x00000000       0x12
  *(.comment)
- .comment       0x00000000       0x12 C:\Users\Josep\AppData\Local\Temp\cckIRjQ0.o
+ .comment       0x00000000       0x12 C:\Users\Josep\AppData\Local\Temp\ccMDVr8i.o
                                  0x13 (size before relaxing)
- .comment       0x00000012        0x0 C:\Users\Josep\AppData\Local\Temp\ccBWfa67.o
+ .comment       0x00000012        0x0 C:\Users\Josep\AppData\Local\Temp\ccovnt54.o
                                  0x13 (size before relaxing)
- .comment       0x00000012        0x0 C:\Users\Josep\AppData\Local\Temp\cc3j0867.o
+ .comment       0x00000012        0x0 C:\Users\Josep\AppData\Local\Temp\ccWumpgV.o
                                  0x13 (size before relaxing)
- .comment       0x00000012        0x0 C:\Users\Josep\AppData\Local\Temp\ccrn3J0d.o
+ .comment       0x00000012        0x0 C:\Users\Josep\AppData\Local\Temp\ccAzgmlR.o
                                  0x13 (size before relaxing)
- .comment       0x00000012        0x0 C:\Users\Josep\AppData\Local\Temp\ccvwU0ul.o
+ .comment       0x00000012        0x0 C:\Users\Josep\AppData\Local\Temp\ccuyJmbO.o
                                  0x13 (size before relaxing)
- .comment       0x00000012        0x0 C:\Users\Josep\AppData\Local\Temp\cczdr64x.o
+ .comment       0x00000012        0x0 C:\Users\Josep\AppData\Local\Temp\ccmudWCP.o
                                  0x13 (size before relaxing)
- .comment       0x00000012        0x0 C:\Users\Josep\AppData\Local\Temp\cczskYAQ.o
+ .comment       0x00000012        0x0 C:\Users\Josep\AppData\Local\Temp\ccUTv7hW.o
                                  0x13 (size before relaxing)
  .comment       0x00000012        0x0 C:/Users/Josep/AppData/Local/Programs/AVR-GCC-16.1.0/avr-gcc-16.1.0-x64-windows/bin/../lib/gcc/avr/16.1.0/../../../../avr/lib/avr5\libc.a(ftostrf.o)
                                  0x13 (size before relaxing)
