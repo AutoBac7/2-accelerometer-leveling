@@ -47,6 +47,15 @@ static float servoTrim[2] = {0.0f, 0.0f};                               // integ
 static float servoPosition[2] = {SERVO_CENTRE_DEG, SERVO_CENTRE_DEG};  // where each servo is being sent
 uint8_t frame = 0;
 uint8_t retry = 0;
+volatile uint8_t programPaused = 0;
+volatile uint8_t pauseButtonPending = 0;
+
+ISR(INT1_vect)
+{
+    programPaused = !programPaused;
+    pauseButtonPending = 1;
+    EIMSK &= ~(1 << INT1);  // Re-enable after the button has been debounced
+}
 
 int main(void)
 {
@@ -80,10 +89,32 @@ int main(void)
     uart_print("Start Up Finished\r\ntiltX,tiltY,servoX,servoY,status\r\n");
     uart_flush();
 
+    DDRD &= ~(1 << DDD3);   // PD3/INT1 is the pause/resume button input
+    EICRA = (EICRA & ~((1 << ISC11) | (1 << ISC10))) | (1 << ISC11) | (1 << ISC10); // Rising edge
+    EIFR = (1 << INTF1);    // Clear any pending interrupt
+    EIMSK |= (1 << INT1);   // Enable pause/resume button interrupt
+
     while (1) {
-        while (!motor_frameReady()) {         // run the loop once per 20 ms servo frame (50 Hz)
+        if (pauseButtonPending) {
+            _delay_ms(30);                    // Debounce the press
+            while (PIND & (1 << PIND3)) {     // Wait for button release
+                _delay_ms(1);
+            }
+            _delay_ms(30);                    // Debounce the release
+            EIFR = (1 << INTF1);
+            pauseButtonPending = 0;
+            EIMSK |= (1 << INT1);
+        }
+
+        if (programPaused) {
+            _delay_us(1);
+            continue;                         // Hold the current motor outputs while paused
+        }
+
+        while (!motor_frameReady() && !programPaused) { // Run once per 20 ms servo frame
              _delay_us(1);                   //  smallest delay
         }
+        if (programPaused) continue;          // Do not process a frame after pausing
 
         sensorStatus = angleCalculation();     // Read both accelerometers once and work out the tilt
 
