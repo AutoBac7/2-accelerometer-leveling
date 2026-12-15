@@ -63,15 +63,7 @@ int main(void)
     SREG |= (1 << SREG_I);                                               // Enable global interrupts
     uart_init();                               // Initialize UART for serial communication
     message_init();                           // Initialize the LCD message system
-    messageTXT("Press to start");            // Indicates that the system is waiting for a button press to start
-    while (1) {
-        if (PIND & (1 << PIND3)) {           // Check if the button is pressed (PD3 needs an external pull-down)
-            _delay_ms(20);                  // wait out the contact bounce
-            if (PIND & (1 << PIND3)) {     //compairs the button state again to ensure it is still pressed, debounce
-                break;                    // Exit the loop if the button is still pressed
-            }
-        }
-    }
+    messageTXT("Press or send y");            // Wait for the button or a serial start command
     messageTXT("Starting Motors");
     motor_init();                               // Initialize the motor
     messageTXT("Motors ready");                // indicates the motors Initialized
@@ -89,32 +81,50 @@ int main(void)
     uart_print("Start Up Finished\r\ntiltX,tiltY,servoX,servoY,status\r\n");
     uart_flush();
 
-    DDRD &= ~(1 << DDD3);   // PD3/INT1 is the pause/resume button input
+    DDRD &= ~(1 << DDD3);       // PD3/INT1 is the pause/resume button input
     EICRA = (EICRA & ~((1 << ISC11) | (1 << ISC10))) | (1 << ISC11) | (1 << ISC10); // Rising edge
-    EIFR = (1 << INTF1);    // Clear any pending interrupt
+    EIFR = (1 << INTF1);     // Clear any pending interrupt
     EIMSK |= (1 << INT1);   // Enable pause/resume button interrupt
+
+        while (1) {
+        if (UCSR0A & (1 << RXC0)) {           // Check for a character received over UART
+            uint8_t command = UDR0;
+            if (command == 'y' || command == 'Y') {
+                pauseButtonPending = 1;
+                break;                       // A y command starts the system
+            }
+        }
+        if (PIND & (1 << PIND3)) {           // Check if the button is pressed (PD3 needs an external pull-down)
+            _delay_ms(20);                  // wait out the contact bounce
+            if (PIND & (1 << PIND3)) {     //compairs the button state again to ensure it is still pressed, debounce
+                pauseButtonPending = 1;
+                break;                    // Exit the loop if the button is still pressed
+            }
+        }
+    }
 
     while (1) {
         if (pauseButtonPending) {
-            _delay_ms(30);                    // Debounce the press
-            while (PIND & (1 << PIND3)) {     // Wait for button release
-                _delay_ms(1);
-            }
-            _delay_ms(30);                    // Debounce the release
-            EIFR = (1 << INTF1);
-            pauseButtonPending = 0;
-            EIMSK |= (1 << INT1);
+                _delay_ms(30);                     // Debounce the press
+                while (PIND & (1 << PIND3)) {     // Wait for button release
+                    _delay_ms(1);
+                }
+                _delay_ms(30);                    // Debounce the release
+                                                 // Clear any pending INT1 interrupt flag before re-enabling the interrupt
+                pauseButtonPending = 0;
+                                               // Re-enable INT1 interrupt after debouncing the pause/resume button
+                EIMSK |= (1 << INT1);
         }
 
         if (programPaused) {
-            _delay_us(1);
+            _delay_ms(1);
             continue;                         // Hold the current motor outputs while paused
         }
 
-        while (!motor_frameReady() && !programPaused) { // Run once per 20 ms servo frame
-             _delay_us(1);                   //  smallest delay
+        while (!motor_frameReady() && !programPaused) {  // Run once per 20 ms servo frame
+             _delay_ms(1);                              //  small delay
         }
-        if (programPaused) continue;          // Do not process a frame after pausing
+        if (programPaused) continue;             // Do not process a frame after pausing
 
         sensorStatus = angleCalculation();     // Read both accelerometers once and work out the tilt
 
