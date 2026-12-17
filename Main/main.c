@@ -91,7 +91,7 @@ int main(void)
             uint8_t command = UDR0;
             if (command == 'y' || command == 'Y') {
                 pauseButtonPending = 1;
-                break;                       // A y command starts the system
+                break;                      // A y command starts the system
             }
         }
         if (PIND & (1 << PIND3)) {           // Check if the button is pressed (PD3 needs an external pull-down)
@@ -155,9 +155,8 @@ int maths(int servo){
         angleError2 = (int)lroundf(error * TEN_FLOAT);
     }
 
-        // Only move when both sensors answered, agree with each other, and the platform is not being shaken.
-       // Otherwise hold the servo where it is.
-    if (sensorStatus == ACC_OK && sensorsAgree && accelTrusted) {
+    // Move when both sensors answered and agree with each other.
+    if (sensorStatus == ACC_OK && sensorsAgree) {
           // PI control. The integral part (servoTrim) adds a share of the tilt every frame, so it keeps
          // growing until the tilt is gone and ends up exactly cancelling the base's tilt.
         // The proportional part reacts to a new tilt straight away, without waiting for the trim to build up.

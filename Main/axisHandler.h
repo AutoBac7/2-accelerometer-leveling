@@ -17,7 +17,7 @@
 #define RAD_TO_DEG 57.29578f       // look up for quick conversion
 #define FULL_TURN 360.0f          // 360' turns
 #define HALF_TURN 180.0f         // 180' turn
-#define I2C_FREQUENCY 100000    // Define the I2C frequency (100 kHz), set in twimaster.c as SCL_CLOCK
+#define I2C_FREQUENCY 1000    // Define the I2C frequency (100 kHz), set in twimaster.c as SCL_CLOCK 1kHz
 #define I2C_READ 1             //
 #define I2C_WRITE 0           // save us from magic numbers
                                     // Acceleromiter registers
