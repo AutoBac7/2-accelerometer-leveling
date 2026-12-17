@@ -6,6 +6,8 @@
          \\                                                                                                 //
           \\                                                                                               //           */
                     // required Libraries and Header files
+#define F_CPU 16000000UL          // Define the CPU frequency for delay calculations
+
 #include <avr/io.h>
 #include <avr/interrupt.h>
 #include <stdint.h>
@@ -22,7 +24,6 @@ static int32_t sumX1, sumY1, sumZ1, sumX2, sumY2, sumZ2;  //   running totals of
 float angleError = 0.0f;                                 //    angle error, starts at 0
 float tiltX = 0.0f;                                     //     further Init
 float tiltY = 0.0f;
-uint8_t accelTrusted = 0;
 uint8_t sensorsAgree = 0;
 Queue xax1, xax2, yax1, yax2, zax1, zax2 = {0};         // using the custom Queue to store the history of the data
 
@@ -58,7 +59,7 @@ static uint8_t setupAccelerometer(uint8_t addr) {
     }
     axWrite(addr, LIS_CTRL2, LIS_CTRL2_BDU_INC);
     axWrite(addr, LIS_CTRL6, LIS_CTRL6_2G);
-    axWrite(addr, LIS_CTRL1, LIS_CTRL1_100HZ_HP);    // the sensor powers up switched off until this
+    axWrite(addr, LIS_CTRL1, LIS_CTRL1_50HZ_HP);    // the sensor powers up switched off until this
     return 0;
 }
         // First Initial set up of the I2C
@@ -95,9 +96,9 @@ static uint8_t readAccelerometerData(uint8_t addr, int16_t *x, int16_t *y, int16
     for (uint8_t i = 0; i < 5; i++) b[i] = i2c_readAck();
     b[5] = i2c_readNak();
     i2c_stop();
-    *x = (int16_t)((b[1] << 8) | b[0]) >> 2;     // taking the data from the Acelerometers 
-    *y = (int16_t)((b[3] << 8) | b[2]) >> 2;    //  and puts them in the Queue
-    *z = (int16_t)((b[5] << 8) | b[4]) >> 2;   //   this allows them to be easily handled
+    *x = (int16_t)(((int16_t)b[1] << 8) | b[0]) >> 2;     // taking the data from the Acelerometers 
+    *y = (int16_t)(((int16_t)b[3] << 8) | b[2]) >> 2;    //  and puts them in the Queue
+    *z = (int16_t)(((int16_t)b[5] << 8) | b[4]) >> 2;   //   this allows them to be easily handled
     if (*x == 0 && *y == 0 && *z == 0) {
         return 1; // all zero: the sensor lost power and woke up switched off, so it needs setting up again
     }
@@ -140,7 +141,6 @@ uint8_t angleCalculation() {
         status |= ACC_B_FAILED;            // second fail state
     }
     if (status != ACC_OK) {
-        accelTrusted = 0;        // keep the last angles, but do not act on them
         return status;          //  breaks the function to return a failed state, no action taken
     }
      // What a sensor at the pivot would read: A + p(B - A), in g.
@@ -149,15 +149,11 @@ uint8_t angleCalculation() {
     float fy = ((float)y1 + PIVOT_FRACTION * (float)(y2 - y1)) / ACC_COUNTS_PER_G;
     float fz = ((float)z1 + PIVOT_FRACTION * (float)(z2 - z1)) / ACC_COUNTS_PER_G;
     // Tilt from the direction of gravity, in degrees
-    tiltX = atan2f(fy, fz) * RAD_TO_DEG;                           // roll, about x
-    tiltY = atan2f(-fx, sqrtf(fy * fy + fz * fz)) * RAD_TO_DEG;   //  pitch, about y
+    tiltX = atan2(fy, sqrtf(fx*fx + fz*fz)) * RAD_TO_DEG;          // roll, about x
+    tiltY = atan2(-fx, fz) * RAD_TO_DEG;                          //  pitch, about y
                                                                  //   Yaw is not considered due
                                                                 //    to PWM problems, max two for T1
-    // Only trust the tilt when the platforms is not being shaken (total close to 1 g)
-    float total = sqrtf(fx * fx + fy * fy + fz * fz);
-    accelTrusted = (total > TRUST_MIN_G && total < TRUST_MAX_G);
      // Signed roll-angle difference between the two accelerometers, in degrees.
-    //  Both are on the same rigid platforms, so this stays near 0, until the sensor drifts, around 70' per hour.
     angleError = (atan2f((float)y2, (float)z2) -
                   atan2f((float)y1, (float)z1)) * RAD_TO_DEG;
     if (angleError > HALF_TURN) angleError -= FULL_TURN;        // handles large changes

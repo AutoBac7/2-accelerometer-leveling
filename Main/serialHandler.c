@@ -48,8 +48,8 @@ void uart_print(const char *text)
         }
         txQueue[txHead] = *text++;
         txHead = next;
+        uart_service();
     }
-    uart_service();
 }
 
 void uart_service(void)

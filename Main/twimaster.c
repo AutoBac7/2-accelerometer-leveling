@@ -5,19 +5,36 @@
 * Software: AVR-GCC 3.4.3 / avr-libc 1.2.3
 * Target:   any AVR device with hardware TWI 
 * Usage:    API compatible with I2C Software Library i2cmaster.h
+
+* Modified by Joseph Rivington Bidwell
 **************************************************************************/
+#define F_CPU 16000000UL 
+
 #include <inttypes.h>
 #include <compat/twi.h>
 
 #include "i2cmaster.h"
 
+#include <util/delay.h>
+
+#define TWI_TIMEOUT 2000u       // about 1 ms at 16 MHz; one byte at 100 kHz takes 90 us
+uint8_t i2c_error = 0;          // set by any timeout, cleared by the caller
+
+static uint8_t twi_wait(void)
+{
+    uint16_t n = TWI_TIMEOUT;
+    while (!(TWCR & (1 << TWINT))) {
+        if (--n == 0) { i2c_error = 1; return 1; }
+    }
+    return 0;
+}
 
 /* define CPU frequency in hz here if not defined in Makefile */
 #define F_CPU 16000000UL //Unsigned long defining the 16MHz clock speed of the ATmega328p
 
 
 /* I2C clock in Hz */
-#define SCL_CLOCK  100000L
+#define SCL_CLOCK  1000L
 
 
 /*************************************************************************
@@ -45,7 +62,9 @@ unsigned char i2c_start(unsigned char address)
 	TWCR = (1<<TWINT) | (1<<TWSTA) | (1<<TWEN);
 
 	// wait until transmission completed
-	while(!(TWCR & (1<<TWINT)));
+	while(!(TWCR & (1<<TWINT))){
+		if (twi_wait()) return 1;
+	}
 
 	// check value of TWI Status Register. Mask prescaler bits.
 	twst = TW_STATUS & 0xF8;
@@ -56,7 +75,9 @@ unsigned char i2c_start(unsigned char address)
 	TWCR = (1<<TWINT) | (1<<TWEN);
 
 	// wail until transmission completed and ACK/NACK has been received
-	while(!(TWCR & (1<<TWINT)));
+	while(!(TWCR & (1<<TWINT))){
+		if (twi_wait()) return 1;
+	}
 
 	// check value of TWI Status Register. Mask prescaler bits.
 	twst = TW_STATUS & 0xF8;
@@ -137,10 +158,13 @@ unsigned char i2c_rep_start(unsigned char address)
 void i2c_stop(void)
 {
     /* send stop condition */
+	uint16_t n = TWI_TIMEOUT;
 	TWCR = (1<<TWINT) | (1<<TWEN) | (1<<TWSTO);
 	
 	// wait until stop condition is executed and bus released
-	while(TWCR & (1<<TWSTO));
+	while (TWCR & (1<<TWSTO)) {
+    if (--n == 0) { i2c_error = 1; return; }
+}
 
 }/* i2c_stop */
 

@@ -6,10 +6,7 @@
          \\                                                               //
           \\                                                             //           */
 
-
-#ifndef F_CPU
 #define F_CPU 16000000UL // 16 MHz clock, so _delay_ms() is the right length in this file
-#endif
 
 #include <avr/io.h>         
 #include <stdint.h>
@@ -17,8 +14,7 @@
 #include <stdio.h>
 #include "motorHandler.h"
 
-                    //private variables for this class only
-static uint16_t pulse;
+                      //private variables for this class only
                      // used to convert from micro seconds to timer1 compair regesters
                     //  made writting the code simpler, adds unnecessary overhead
 static uint16_t usToOCR(uint16_t pulse_us)
@@ -56,7 +52,6 @@ void servoSetAngleTenths(servo_channel_t ch, int tenths)
     const uint16_t spanTicks = (SERVO_MAX_US - SERVO_MIN_US) * SERVO_TICKS_PER_US;     // 4000 ticks
     const uint16_t ocr = usToOCR(SERVO_MIN_US) +
         (uint16_t)(((uint32_t)spanTicks * (uint16_t)tenths) / (SERVO_ANGLE_MAX_DEG * 10u));
-    pulse = (ocr + 1u) / SERVO_TICKS_PER_US;
                         // sets the compare register for servo_x and y, allowing timer 1 to do both
     if (ch == SERVO_x) {
         OCR1A = ocr;
@@ -64,9 +59,9 @@ void servoSetAngleTenths(servo_channel_t ch, int tenths)
         OCR1B = ocr;
     }
 }
-                               // keeping for testing
-                              //  may not be needed
-uint8_t motor_frameReady(void)
+
+                                // checks the motors are ready for the next input
+uint8_t motorFrameReady(void)
 {
     // Timer1 sets TOV1 each time it reaches TOP, which is once every 20 ms
     if (TIFR1 & (1 << TOV1)) {

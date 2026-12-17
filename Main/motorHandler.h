@@ -30,8 +30,9 @@ void motor_init(void);
 // Same as servoSetAngle, in tenths of a degree (1352 = 135.2 degrees). Timer1 can move the pulse in
 // 0.5 us steps, which is about 0.07 degrees, so whole degrees would waste most of its resolution.
 void servoSetAngleTenths(servo_channel_t ch, int tenths);
+
+float servoAngle(uint8_t servo);
    // Returns 1 once at the start of each 20 ms servo frame, otherwise 0. Used to run the control loop at 50 Hz.
-  // may be removed but keeping it for now, just in case
-uint8_t motor_frameReady(void);
+uint8_t motorFrameReady(void);
 
 #endif // MOTORHANDLER_H

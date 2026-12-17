@@ -16,9 +16,8 @@
 #define D3 eS_PORTD4
 
 #define DISPLAY_EVERY   10           // frames between LCD and serial updates (10 x 20 ms = 5 times a second)
-#define RETRY_EVERY     50          // frames between attempts to restart a sensor that stopped answering (1 s)
-#define LCD_COLS    16             //16 characters per column
-#define MAX_CHARS   32            //32 characters max
+#define LCD_COLS    16              //16 characters per column
+#define MAX_CHARS   32             //32 characters max
 
 #include "lcd.h"
 #include <avr/io.h>
@@ -103,7 +102,7 @@ void messageAngles(int tiltX10, int tiltY10, int servoX, int servoY, const char 
     memcpy(lcdWant[1], line, LCD_COLS);
 }
 
-void update(int frame, int angleError1, int angleError2, int servoA, int servoB){
+void update(int angleError1, int angleError2, int servoA, int servoB){
 
         if (++frame >= DISPLAY_EVERY) {
             frame = 0;
@@ -113,7 +112,6 @@ void update(int frame, int angleError1, int angleError2, int servoA, int servoB)
             snprintf(line, sizeof(line), "%s,%s,%d.%d,%d.%d,%s\r\n", tx, ty, servoA / 10, servoA % 10, servoB / 10, servoB % 10, statusText());
         }
         lcdTask(); // write one changed character to the LCD
-
 }
 
 void lcdTask(void)      // changes only the specified character.
@@ -143,20 +141,19 @@ const char *statusText(void){
     if (sensorStatus & ACC_A_FAILED) return "A ERR";
     if (sensorStatus & ACC_B_FAILED) return "B ERR";
     if (!sensorsAgree) return "CHECK";
-    if (!accelTrusted) return "SHAKE";
     return "OK";
 }
 
 void showSensorFault(uint8_t status){
     if (status == (ACC_A_FAILED | ACC_B_FAILED)) {
         messageTXT("No sensors found");
-        uart_print("No sensors found\r\n");
+        uart_print("No sensors found");
     } else if (status & ACC_A_FAILED) {
         messageTXT("Sensor A missing");
-        uart_print("Sensor A missing\r\n");
+        uart_print("Sensor A missing");
     } else {
         messageTXT("Sensor B missing");
-        uart_print("Sensor B missing\r\n");
+        uart_print("Sensor B missing");
     }
     uart_flush();
 }

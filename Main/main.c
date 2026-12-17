@@ -25,6 +25,7 @@
 #include <util/delay.h>             // as well as including all the relevent libraries and header files to allow cross     
 #include <avr/interrupt.h>         //  file calling of functions.
 #include <math.h>
+#include <avr/wdt.h>
 #include "axisHandler.h"
 #include "i2cmaster.h"
 #include "lcdHandler.h"
@@ -43,9 +44,10 @@ int servoY = 0;     // Angle sent to Servo Y in tenths of a degree (1350 = 135.0
 extern uint8_t sensorStatus;                                               // result of the last angleCalculation()
 int maths(int servo);                                                    // Function prototype for the maths function
 void reIntSens(void);
+void send(char *msg);
+void sensFail(void);
 static float servoTrim[2] = {0.0f, 0.0f};                               // integral part: how far each servo has had to move to cancel the base's tilt
 static float servoPosition[2] = {SERVO_CENTRE_DEG, SERVO_CENTRE_DEG};  // where each servo is being sent
-uint8_t frame = 0;
 uint8_t retry = 0;
 volatile uint8_t programPaused = 0;
 volatile uint8_t pauseButtonPending = 0;
@@ -59,34 +61,37 @@ ISR(INT1_vect)
 
 int main(void)
 {
+    MCUSR &= ~(1 << WDRF);
+    wdt_disable();
+
     PRR = (1 << PRTIM2) | (1 << PRTIM0) | (1 << PRTIM1) | (1 << PRTWI);   // Disable Timer2, Timer0, Timer1 and TWI to save power (motor_init and init_Comms turn theirs back on)
     SREG |= (1 << SREG_I);                                               // Enable global interrupts
     uart_init();                               // Initialize UART for serial communication
     message_init();                           // Initialize the LCD message system
-    messageTXT("Press or send y");            // Wait for the button or a serial start command
-    messageTXT("Starting Motors");
-    motor_init();                               // Initialize the motor
-    messageTXT("Motors ready");                // indicates the motors Initialized
-    _delay_ms(500);                           // Wait for half second so the previous message can be read
-    messageTXT("I2C Starting");              //indicating that the I2C communication is about to start
-    init_Comms();                           // Initialize I2C communication
-    messageTXT("I2C Ready");               // Display a message on the LCD indicating that I2C is ready
+    send("INITIALISING ...");
+    send("Press or send y");
+    send("Servos Starting");
+    motor_init();                              // Initialize the motor
+    send("Servos Ready");
+    _delay_ms(500);                        // Wait for half second so the previous message can be read
+    send("I2C starting");
+    init_Comms();                             // Initialize I2C communication
+    send("I2C Ready");
     _delay_ms(500);                       // Wait for another half second
     sensorStatus = init_AxisHandler(accel1Address, accel2Address);  // Initialize the axis handler with the addresses of the two accelerometers
-    /////////////////////////////////////////
-    messageTXT("Sensors OK");
+    if (sensorStatus != ACC_OK){
+        sensFail();
+    }
+    send("Sensors OK");
 
     _delay_ms(500);
-
-    uart_print("Start Up Finished\r\ntiltX,tiltY,servoX,servoY,status\r\n");
-    uart_flush();
 
     DDRD &= ~(1 << DDD3);       // PD3/INT1 is the pause/resume button input
     EICRA = (EICRA & ~((1 << ISC11) | (1 << ISC10))) | (1 << ISC11) | (1 << ISC10); // Rising edge
     EIFR = (1 << INTF1);     // Clear any pending interrupt
     EIMSK |= (1 << INT1);   // Enable pause/resume button interrupt
 
-        while (1) {
+    while (1) {
         if (UCSR0A & (1 << RXC0)) {           // Check for a character received over UART
             uint8_t command = UDR0;
             if (command == 'y' || command == 'Y') {
@@ -97,13 +102,20 @@ int main(void)
         if (PIND & (1 << PIND3)) {           // Check if the button is pressed (PD3 needs an external pull-down)
             _delay_ms(20);                  // wait out the contact bounce
             if (PIND & (1 << PIND3)) {     //compairs the button state again to ensure it is still pressed, debounce
-                pauseButtonPending = 1;
+                programPaused = 0;
                 break;                    // Exit the loop if the button is still pressed
             }
         }
     }
 
+    wdt_enable(WDTO_2S);
+    send("SYSTEM READY ...");
+    send("STARTING ...");
+
     while (1) {
+
+        wdt_reset();  // Pet the dog
+
         if (pauseButtonPending) {
                 _delay_ms(30);                     // Debounce the press
                 while (PIND & (1 << PIND3)) {     // Wait for button release
@@ -112,7 +124,7 @@ int main(void)
                 _delay_ms(30);                    // Debounce the release
                                                  // Clear any pending INT1 interrupt flag before re-enabling the interrupt
                 pauseButtonPending = 0;
-                                               // Re-enable INT1 interrupt after debouncing the pause/resume button
+                EIFR = (1 << INTF1);           // Re-enable INT1 interrupt after debouncing the pause/resume button
                 EIMSK |= (1 << INT1);
         }
 
@@ -121,7 +133,7 @@ int main(void)
             continue;                         // Hold the current motor outputs while paused
         }
 
-        while (!motor_frameReady() && !programPaused) {  // Run once per 20 ms servo frame
+        while (!motorFrameReady() && !programPaused) {  // Run Motor Check
              _delay_ms(1);                              //  small delay
         }
         if (programPaused) continue;             // Do not process a frame after pausing
@@ -129,21 +141,20 @@ int main(void)
         sensorStatus = angleCalculation();     // Read both accelerometers once and work out the tilt
 
         servoX = maths(SERVO_x);             // Calculate the desired angle based on accelerometer data
-        servoY = maths(SERVO_y);            // Calculate the desired angle based on accelerometer data
+        servoY = maths(SERVO_y);            //  Calculate the desired angle based on accelerometer data
 
         servoSetAngleTenths(SERVO_x, servoX);    // Update the servo position based on the actual angle
         servoSetAngleTenths(SERVO_y, servoY);   // Update the servo position based on the actual angle
 
         reIntSens();        //calls the function to re-init if needed
         
-        update(frame,angleError1,angleError2, servoX, servoY);  // calls the screen update in the LCD class
+        update(angleError1,angleError2, servoX, servoY);  // calls the screen update in the LCD class
 
     }
     return 0;
 }
 
 int maths(int servo){
-
     // the tilt of the platform about this servo's axis, from both accelerometers blended at the pivot
     float tilt = (servo == SERVO_x) ? tiltX : tiltY;
     float error = tilt - (float)angleDesired;
@@ -154,16 +165,14 @@ int maths(int servo){
     } else {
         angleError2 = (int)lroundf(error * TEN_FLOAT);
     }
-
     // Move when both sensors answered and agree with each other.
     if (sensorStatus == ACC_OK && sensorsAgree) {
           // PI control. The integral part (servoTrim) adds a share of the tilt every frame, so it keeps
          // growing until the tilt is gone and ends up exactly cancelling the base's tilt.
         // The proportional part reacts to a new tilt straight away, without waiting for the trim to build up.
-        servoTrim[servo] += CONTROL_KI * error;
-        if (servoTrim[servo] > (float)SERVO_CENTRE_DEG) servoTrim[servo] = (float)SERVO_CENTRE_DEG;   // stop it winding up
-        if (servoTrim[servo] < -(float)SERVO_CENTRE_DEG) servoTrim[servo] = -(float)SERVO_CENTRE_DEG; // past the servo's range
-        servoPosition[servo] = (float)SERVO_CENTRE_DEG - direction * (CONTROL_KP * error + servoTrim[servo]);
+ 
+        servoPosition[servo] -= direction * CONTROL_KI * error;   // stored float, never read back from OCR
+
     }
 
     if (servoPosition[servo] < ZERO_FLOAT) servoPosition[servo] = ZERO_FLOAT;
@@ -190,5 +199,15 @@ void reIntSens(){
             init_AxisHandler(accel1Address, accel2Address);         // a sensor that lost power needs setting up again
         }
 
+
+}
+
+
+void send(char *msg){
+
+    uart_print(msg);                     // send message to serial
+    uart_print("\r\n");                 // terminate the line
+    uart_flush();                      //
+    messageTXT(msg);                  // Display a message on the LCD indicating that I2C is ready
 
 }
