@@ -13,10 +13,11 @@
 #define accel2Address 0x32      // I2C address of accelerometer B (LIS2DW12, SA0 tied high, 7-bit 0x19)
 #define RAD_TO_DEG      57.29578f
 
-#define CONTROL_KP      1.0f             // proportional gain: servo degrees per degree of tilt, applied straight away
-#define CONTROL_KI      0.15f           // integral gain: share of the remaining tilt added to the servo every 20 ms frame
-#define SERVO_X_DIR     (+1)           // set to -1 if Servo X makes the roll worse instead of better on the rig
-#define SERVO_Y_DIR     (+1)          // set to -1 if Servo Y makes the pitch worse instead of better on the rig
+#define CONTROL_KP      0.5f             // proportional gain: servo degrees per degree of tilt, applied straight away
+#define CONTROL_KI      0.1f           // integral gain: share of the remaining tilt added to the servo every 20 ms frame
+#define TILT_DEADBAND   0.5f          // tilt smaller than this is ignored, degrees
+#define SERVO_X_DIR     (-1)           // set to -1 if Servo X makes the roll worse instead of better on the rig
+#define SERVO_Y_DIR     (-1)          // set to -1 if Servo Y makes the pitch worse instead of better on the rig
 #define RETRY_EVERY     50           // frames between attempts to restart a sensor that stopped answering (1 s)
 #define TEN_FLOAT       10.0f       // the servos are controlled in tenths of a degree, so 1350 = 135.0 degrees
 #define ZERO_FLOAT      0.0f
@@ -36,10 +37,8 @@
 int angleError1 = 0;      // Tilt error about x (roll) in tenths of a degree, corrected by Servo X
 int angleError2 = 0;     // Tilt error about y (pitch) in tenths of a degree, corrected by Servo Y
 int angleDesired = 0;   // Desired tilt of the platform in degrees (0 = level)
-int data1 = 0;         // Initialize the first accelerometer data variable
-int data2 = 0;        // Initialize the second accelerometer data variable
-int servoX = 0;      // Angle sent to Servo X in tenths of a degree (1350 = 135.0 = centre)
-int servoY = 0;     // Angle sent to Servo Y in tenths of a degree (1350 = 135.0 = centre)
+int servoX = 0;       // Angle sent to Servo X in tenths of a degree (1350 = 135.0 = centre)
+int servoY = 0;      // Angle sent to Servo Y in tenths of a degree (1350 = 135.0 = centre)
 
 extern uint8_t sensorStatus;                                               // result of the last angleCalculation()
 int maths(int servo);                                                    // Function prototype for the maths function
@@ -170,8 +169,16 @@ int maths(int servo){
           // PI control. The integral part (servoTrim) adds a share of the tilt every frame, so it keeps
          // growing until the tilt is gone and ends up exactly cancelling the base's tilt.
         // The proportional part reacts to a new tilt straight away, without waiting for the trim to build up.
- 
-        servoPosition[servo] -= direction * CONTROL_KI * error;   // stored float, never read back from OCR
+        const float trimLimit = (float)SERVO_ANGLE_MAX_DEG;   // signed: negating the unsigned macro gives 65266, not -270
+        if (fabsf(error) < TILT_DEADBAND) error = 0.0f;       // ignore sensor noise around level
+        servoTrim[servo] += CONTROL_KI * error;
+        if (servoTrim[servo] > trimLimit){
+            servoTrim[servo] = trimLimit;
+        } else if (servoTrim[servo] < -trimLimit){
+            servoTrim[servo] = -trimLimit;
+        }
+            
+        servoPosition[servo] = SERVO_CENTRE_DEG - direction * ( CONTROL_KP * error + servoTrim[servo]);   // stored float, never read back from OCR
 
     }
 
@@ -201,7 +208,6 @@ void reIntSens(){
 
 
 }
-
 
 void send(char *msg){
 

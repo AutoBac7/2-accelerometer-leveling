@@ -26,7 +26,7 @@
 #define LIS_CTRL2          0x21          //    block data update and address auto-increment
 #define LIS_CTRL6          0x25         //     full scale
 #define LIS_OUT_X_L        0x28        //      first of the six output bytes (X, Y, Z, low byte first)
-#define LIS_CTRL1_50HZ_HP 0x32       // 50 Hz
+#define LIS_CTRL1_50HZ_HP 0x44       // 50 Hz, high-performance mode
 #define LIS_CTRL2_BDU_INC  0x0C      //  BDU = 1 (low/high bytes from the same sample), IF_ADD_INC = 1
 #define LIS_CTRL6_2G       0x00     //   +-2 g full scale
 #define ACC_COUNTS_PER_G   4098.0f //    14-bit at +-2 g is 0.244 mg per count

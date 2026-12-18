@@ -138,6 +138,8 @@ void lcdTask(void)      // changes only the specified character.
 // Errors
 // Short status for the LCD and serial output
 const char *statusText(void){
+    if ((sensorStatus & (ACC_A_FAILED | ACC_B_FAILED)) ==
+        (ACC_A_FAILED | ACC_B_FAILED)) return "AB ERR";
     if (sensorStatus & ACC_A_FAILED) return "A ERR";
     if (sensorStatus & ACC_B_FAILED) return "B ERR";
     if (!sensorsAgree) return "CHECK";
