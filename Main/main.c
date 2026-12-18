@@ -6,8 +6,6 @@
          \\                                                                            //
           \\                                                                          //           */
 
-
-
 #define F_CPU 16000000UL          // Define the CPU frequency for delay calculations
 #define accel1Address 0x30       // I2C address of accelerometer A (LIS2DW12, SA0 tied low, 7-bit 0x18)
 #define accel2Address 0x32      // I2C address of accelerometer B (LIS2DW12, SA0 tied high, 7-bit 0x19)

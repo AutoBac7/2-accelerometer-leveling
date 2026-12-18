@@ -1,13 +1,13 @@
 # ESMiniProject
 Project Repo for Mini project
 
-## LCD driver
-
-`Main/lcd.h` and `Main/lcd.c` provide an HD44780-compatible 16x2 LCD driver in
-4-bit mode for the ATmega328P. Connect LCD data pins D4-D7 to PD4-PD7, RS to
-PB0, Enable to PB1, and R/W to ground. The application can call
-`message("Your text")` to initialize the LCD and display up to 32 characters
-across its two rows.
-
-Compile `Main/main.c`, `Main/lcdHandler.c`, and `Main/lcd.c` together. Set
-`F_CPU` to the board clock frequency (the driver defaults to 16 MHz).
+# Descriptor
+The Project levels a plate using 2 servos and two accelerometers. The accelerometers
+are used to calculate the off set from a level position. By compairing the gravitational
+vector against the X, Y & Z axes. Using the off set the system then calculates and update
+the servo positions to relevel the platform. The system does not process rotation around
+the Z axis.
+An LCD screen displays the current X & Y offset, a status message, as well as the servos
+current angles.
+Serial Communication is used to connected with a PC to start the system, a push button
+also works to start the system
