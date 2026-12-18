@@ -36,6 +36,17 @@ static uint8_t lcdScan = 0;            // next cell lcdTask() checks (0-15 row 1
 static uint8_t lcdCursor = 0xFF;      // cell the LCD cursor is on, 0xFF = unknown
 char line[40], tx[8], ty[8];
 
+// Electrical noise (the servos, for example) can make the LCD miss half a character in 4-bit mode, and everything
+// after that is garbage. Repeating the set-up commands puts it back in step, and does not blank a healthy screen.
+#define RESYNC_EVERY 250              // lcdTask() calls between resyncs (250 x 20 ms = 5 s)
+static const uint8_t resyncSeq[] = {0x03, 0x03, 0x03, 0x02,   // back to 4-bit mode, whatever state it was in
+                                    0x02, 0x08,               // 2 lines, 5x8 characters
+                                    0x00, 0x0C,               // display on, cursor off
+                                    0x00, 0x06,               // move right after each character
+                                    0x00, 0x02};              // home, undoes any accidental screen shift
+static uint8_t resyncStep = sizeof(resyncSeq);                // next command to send, sizeof = not resyncing
+static uint16_t resyncCount = 0;
+
 // Remember a blocking message on the left of the screen, so lcdTask() knows what to change
 static void lcdRemember(const char *text)
 {
@@ -116,6 +127,19 @@ void update(int angleError1, int angleError2, int servoA, int servoB){
 
 void lcdTask(void)      // changes only the specified character.
 {
+    if (resyncStep < sizeof(resyncSeq)) {       // one command per call keeps the control loop on time
+        Lcd4_Cmd(resyncSeq[resyncStep++]);
+        if (resyncStep == sizeof(resyncSeq)) {
+            memset(lcdHave, 0, sizeof(lcdHave));  // assume nothing on the screen is right, so it is all redrawn
+            lcdCursor = 0xFF;
+        }
+        return;
+    }
+    if (++resyncCount >= RESYNC_EVERY) {
+        resyncCount = 0;
+        resyncStep = 0;                         // start on the next call
+    }
+
     uint8_t n;
     for (n = 0; n < 2 * LCD_COLS; n++) {
         uint8_t cell = lcdScan;

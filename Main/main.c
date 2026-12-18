@@ -16,6 +16,8 @@
 #define CONTROL_KP      0.5f             // proportional gain: servo degrees per degree of tilt, applied straight away
 #define CONTROL_KI      0.1f           // integral gain: share of the remaining tilt added to the servo every 20 ms frame
 #define TILT_DEADBAND   0.5f          // tilt smaller than this is ignored, degrees
+#define MAX_STEP_DEG    1.50f         // most a servo may move in one 20 ms frame, degrees (1.0 = 50 degrees/s)
+#define MAX_ACCEL_DEG   0.2f        // most that step may change from one frame to the next, degrees
 #define SERVO_X_DIR     (-1)           // set to -1 if Servo X makes the roll worse instead of better on the rig
 #define SERVO_Y_DIR     (-1)          // set to -1 if Servo Y makes the pitch worse instead of better on the rig
 #define RETRY_EVERY     50           // frames between attempts to restart a sensor that stopped answering (1 s)
@@ -47,15 +49,17 @@ void send(char *msg);
 void sensFail(void);
 static float servoTrim[2] = {0.0f, 0.0f};                               // integral part: how far each servo has had to move to cancel the base's tilt
 static float servoPosition[2] = {SERVO_CENTRE_DEG, SERVO_CENTRE_DEG};  // where each servo is being sent
+static float lastStep[2] = {0.0f, 0.0f};                              // how far each servo moved in the previous frame, for the acceleration limit
 uint8_t retry = 0;
-volatile uint8_t programPaused = 0;
-volatile uint8_t pauseButtonPending = 0;
 
-ISR(INT1_vect)
+// Reset button (PD2): restarts the whole system, as if it had just been powered up
+ISR(INT0_vect)
 {
-    programPaused = !programPaused;
-    pauseButtonPending = 1;
-    EIMSK &= ~(1 << INT1);  // Re-enable after the button has been debounced
+    _delay_ms(10);                       // wait out contact bounce, and ignore short electrical noise
+    if (PIND & (1 << PIND2)) {          // still pressed, so it is a real press
+        wdt_enable(WDTO_15MS);         // let the watchdog time out, which resets the whole chip
+        while (1);                    // wait here for the reset, main() turns the watchdog off again
+    }
 }
 
 int main(void)
@@ -85,23 +89,23 @@ int main(void)
 
     _delay_ms(500);
 
-    DDRD &= ~(1 << DDD3);       // PD3/INT1 is the pause/resume button input
-    EICRA = (EICRA & ~((1 << ISC11) | (1 << ISC10))) | (1 << ISC11) | (1 << ISC10); // Rising edge
-    EIFR = (1 << INTF1);     // Clear any pending interrupt
-    EIMSK |= (1 << INT1);   // Enable pause/resume button interrupt
+    send("Press to start");
+
+    DDRD &= ~((1 << DDD3) | (1 << DDD2));   // PD3 is the start button, PD2/INT0 is the reset button (both inputs)
+    EICRA = (EICRA & ~((1 << ISC01) | (1 << ISC00))) | (1 << ISC01) | (1 << ISC00); // Rising edge
+    EIFR = (1 << INTF0);     // Clear any pending interrupt
+    EIMSK |= (1 << INT0);   // Enable reset button interrupt
 
     while (1) {
         if (UCSR0A & (1 << RXC0)) {           // Check for a character received over UART
             uint8_t command = UDR0;
             if (command == 'y' || command == 'Y') {
-                pauseButtonPending = 1;
                 break;                      // A y command starts the system
             }
         }
         if (PIND & (1 << PIND3)) {           // Check if the button is pressed (PD3 needs an external pull-down)
             _delay_ms(20);                  // wait out the contact bounce
             if (PIND & (1 << PIND3)) {     //compairs the button state again to ensure it is still pressed, debounce
-                programPaused = 0;
                 break;                    // Exit the loop if the button is still pressed
             }
         }
@@ -115,27 +119,9 @@ int main(void)
 
         wdt_reset();  // Pet the dog
 
-        if (pauseButtonPending) {
-                _delay_ms(30);                     // Debounce the press
-                while (PIND & (1 << PIND3)) {     // Wait for button release
-                    _delay_ms(1);
-                }
-                _delay_ms(30);                    // Debounce the release
-                                                 // Clear any pending INT1 interrupt flag before re-enabling the interrupt
-                pauseButtonPending = 0;
-                EIFR = (1 << INTF1);           // Re-enable INT1 interrupt after debouncing the pause/resume button
-                EIMSK |= (1 << INT1);
-        }
-
-        if (programPaused) {
-            _delay_ms(1);
-            continue;                         // Hold the current motor outputs while paused
-        }
-
-        while (!motorFrameReady() && !programPaused) {  // Run Motor Check
+        while (!motorFrameReady()) {  // Run Motor Check
              _delay_ms(1);                              //  small delay
         }
-        if (programPaused) continue;             // Do not process a frame after pausing
 
         sensorStatus = angleCalculation();     // Read both accelerometers once and work out the tilt
 
@@ -169,17 +155,44 @@ int maths(int servo){
           // PI control. The integral part (servoTrim) adds a share of the tilt every frame, so it keeps
          // growing until the tilt is gone and ends up exactly cancelling the base's tilt.
         // The proportional part reacts to a new tilt straight away, without waiting for the trim to build up.
-        const float trimLimit = (float)SERVO_ANGLE_MAX_DEG;   // signed: negating the unsigned macro gives 65266, not -270
+        const float trimLimit = (float)SERVO_CENTRE_DEG;      // 135: all the travel there is either side of centre
         if (fabsf(error) < TILT_DEADBAND) error = 0.0f;       // ignore sensor noise around level
-        servoTrim[servo] += CONTROL_KI * error;
-        if (servoTrim[servo] > trimLimit){
-            servoTrim[servo] = trimLimit;
-        } else if (servoTrim[servo] < -trimLimit){
-            servoTrim[servo] = -trimLimit;
-        }
-            
-        servoPosition[servo] = SERVO_CENTRE_DEG - direction * ( CONTROL_KP * error + servoTrim[servo]);   // stored float, never read back from OCR
 
+        float newTrim = servoTrim[servo] + CONTROL_KI * error;
+        if (newTrim > trimLimit){
+            newTrim = trimLimit;
+        } else if (newTrim < -trimLimit){
+            newTrim = -trimLimit;
+        }
+
+        // Where the servo should end up, and how far that is from where it is now
+        float target = SERVO_CENTRE_DEG - direction * (CONTROL_KP * error + newTrim);
+        float step = target - servoPosition[servo];
+        uint8_t limited = 0;
+
+        // Limit the speed
+        if (step > MAX_STEP_DEG){
+            step = MAX_STEP_DEG;
+            limited = 1;
+        } else if (step < -MAX_STEP_DEG){
+            step = -MAX_STEP_DEG;
+            limited = 1;
+        }
+        // Limit the acceleration, so the servo ramps up and down instead of jerking
+        if (step > lastStep[servo] + MAX_ACCEL_DEG){
+            step = lastStep[servo] + MAX_ACCEL_DEG;
+            limited = 1;
+        } else if (step < lastStep[servo] - MAX_ACCEL_DEG){
+            step = lastStep[servo] - MAX_ACCEL_DEG;
+            limited = 1;
+        }
+        lastStep[servo] = step;
+
+        if (!limited) servoTrim[servo] = newTrim;   // don't build up trim the servo can't follow yet, it would overshoot
+        servoPosition[servo] += step;              // stored float, never read back from OCR
+
+    } else {
+        lastStep[servo] = 0.0f;                    // holding still, so ramp up from zero when the sensors recover
     }
 
     if (servoPosition[servo] < ZERO_FLOAT) servoPosition[servo] = ZERO_FLOAT;
