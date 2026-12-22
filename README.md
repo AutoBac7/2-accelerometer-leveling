@@ -1,5 +1,3 @@
-# ESMiniProject
-Project Repo for Mini project
 
 # Descriptor
 The Project levels a plate using 2 servos and two accelerometers. The accelerometers
