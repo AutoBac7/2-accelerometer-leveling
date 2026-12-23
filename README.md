@@ -12,3 +12,20 @@ An LCD screen displays the current X & Y offset, a status message, as well as th
 current angles.
 Serial Communication is used to connected with a PC to start the system, a push button
 also works to start the system
+
+# Generic leveling controller
+
+The hardware-independent implementation in `Generic/` provides a reusable,
+sensor-agnostic leveling controller for multiple axes. It does not replace or
+modify the existing AVR implementation in `Main/`.
+
+- `levelling_controller.h/.c` implements bounded PI control, slew limiting,
+  acceleration limiting, sensor health gating, and caller-defined actuator units.
+- `levelling_math.h/.c` provides gravity-to-roll/pitch and signed-angle helpers.
+- `Generic/tests/test_levelling_controller.c` contains a small host-side test.
+
+Build and run the generic tests on a development machine:
+
+```sh
+make -C Generic test-leveling
+```
