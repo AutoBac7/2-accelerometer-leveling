@@ -21,7 +21,6 @@ The standalone smoothing regression test can be run with:
 gcc -std=c99 -Wall -Wextra -Wpedantic -Werror Main/tests/test_accelerometer_smoother.c -o /tmp/test_accelerometer_smoother
 /tmp/test_accelerometer_smoother
 ```
-
 # Generic leveling controller
 
 The hardware-independent implementation in `Generic/` provides a reusable,
