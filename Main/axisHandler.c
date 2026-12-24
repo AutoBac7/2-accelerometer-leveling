@@ -16,16 +16,16 @@
 #include <util/delay.h>
 #include "i2cmaster.h"
 #include "axisHandler.h"
-#include "qNodes.h"
+#include "accelerometerSmoother.h"
 
 static uint8_t addrA = ax1, addrB = ax2;                    // I2C addresses, set by init_AxisHandler()
 static int16_t x1,y1,z1,x2,y2,z2 = 0;                      //  smoothed readings: 1 = sensor A, 2 = sensor B
-static int32_t sumX1, sumY1, sumZ1, sumX2, sumY2, sumZ2;  //   running totals of what is in each queue
 float angleError = 0.0f;                                 //    angle error, starts at 0
 float tiltX = 0.0f;                                     //     further Init
 float tiltY = 0.0f;
 uint8_t sensorsAgree = 0;
-Queue xax1, xax2, yax1, yax2, zax1, zax2 = {0};         // using the custom Queue to store the history of the data
+static AccelerometerSmoother smootherA;
+static AccelerometerSmoother smootherB;
 
         // Write one Axeleromiters register. Returns 0 on success, 1 if the sensor did not answer. 
 static uint8_t axWrite(uint8_t addr, uint8_t reg, uint8_t value) {
@@ -74,12 +74,9 @@ uint8_t init_AxisHandler(uint8_t ad1, uint8_t ad2) {
 
     addrA = ad1;    //needed later
     addrB = ad2;   //
-    // Empty the smoothing queues, in case this is a retry
-    queue_clear(&xax1); queue_clear(&yax1); queue_clear(&zax1);
-    queue_clear(&xax2); queue_clear(&yax2); queue_clear(&zax2);
-    queue_init(&xax1); queue_init(&yax1); queue_init(&zax1);
-    queue_init(&xax2); queue_init(&yax2); queue_init(&zax2);
-    sumX1 = sumY1 = sumZ1 = sumX2 = sumY2 = sumZ2 = 0;
+    // Discard old readings after a sensor restart so only new data is averaged.
+    accelerometerSmootherReset(&smootherA);
+    accelerometerSmootherReset(&smootherB);
      // Initialize I2C communication with the accelerometers
     //  Set up necessary registers and configurations for the accelerometers
     if (setupAccelerometer(addrA)) status |= ACC_A_FAILED;
@@ -96,29 +93,15 @@ static uint8_t readAccelerometerData(uint8_t addr, int16_t *x, int16_t *y, int16
     for (uint8_t i = 0; i < 5; i++) b[i] = i2c_readAck();
     b[5] = i2c_readNak();
     i2c_stop();
-    *x = (int16_t)(((int16_t)b[1] << 8) | b[0]) >> 2;     // taking the data from the Acelerometers 
-    *y = (int16_t)(((int16_t)b[3] << 8) | b[2]) >> 2;    //  and puts them in the Queue
-    *z = (int16_t)(((int16_t)b[5] << 8) | b[4]) >> 2;   //   this allows them to be easily handled
+    *x = (int16_t)(((int16_t)b[1] << 8) | b[0]) >> 2;     // Convert each accelerometer axis sample.
+    *y = (int16_t)(((int16_t)b[3] << 8) | b[2]) >> 2;
+    *z = (int16_t)(((int16_t)b[5] << 8) | b[4]) >> 2;
     if (*x == 0 && *y == 0 && *z == 0) {
         return 1; // all zero: the sensor lost power and woke up switched off, so it needs setting up again
     }
     return 0;
 }
 
-//Add a reading to an axis queue and return the average of the last AVG_SAMPLES readings.
-static int16_t smooth(Queue *q, int32_t *sum, int16_t sample) {
-    int oldest;
-    if (queue_enqueue(q, sample)) {     // takes the oldestsample
-        *sum += sample;
-    }
-    if (q->length > AVG_SAMPLES && queue_dequeue(q, &oldest)) {
-        *sum -= oldest;         // drop the oldest reading so the queue holds the newest AVG_SAMPLES
-    }
-    if (q->length == 0) {       // in the case that the queue is empty return the current sample
-        return sample;
-    }
-    return (int16_t)(*sum / (int32_t)q->length);
-}
       // calculate the change in angle based on compairing the two axelerometers data
      //  this will be done by using the x,y,z values from each axelerometer and
     //   blending them at the pivot, which cancels the platform's own swinging
@@ -127,16 +110,12 @@ uint8_t angleCalculation() {
     uint8_t status = ACC_OK;
 
     if (readAccelerometerData(addrA, &x, &y, &z) == 0) {
-        x1 = smooth(&xax1, &sumX1, x);    // smooths out the data,
-        y1 = smooth(&yax1, &sumY1, y);   //  this helps reduce jitters
-        z1 = smooth(&zax1, &sumZ1, z);  //   as well as twichyness
+        accelerometerSmootherUpdate(&smootherA, x, y, z, &x1, &y1, &z1);
     } else {
         status |= ACC_A_FAILED;         // in the case that there is a problem with the acceleromiter
     }
     if (readAccelerometerData(addrB, &x, &y, &z) == 0) {
-        x2 = smooth(&xax2, &sumX2, x);        //
-        y2 = smooth(&yax2, &sumY2, y);       //  this is the same as above but for the second
-        z2 = smooth(&zax2, &sumZ2, z);      //                  accelerometer
+        accelerometerSmootherUpdate(&smootherB, x, y, z, &x2, &y2, &z2);
     } else {
         status |= ACC_B_FAILED;            // second fail state
     }

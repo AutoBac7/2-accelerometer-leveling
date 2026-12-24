@@ -1,7 +1,7 @@
 #ifndef AXISHANDLER_H
 #define AXISHANDLER_H
 
-#include "qNodes.h"
+#include <stdint.h>
 
 /*         //                                                                                             \\
           //                                                                                               \\
@@ -41,7 +41,6 @@ typedef enum {
                 //Public Declerations and variables
 
                                       // 
-#define AVG_SAMPLES        2         //  moving-average length, held in the qNodes queues (must be < 10)
 #define PIVOT_FRACTION     0.5f     //   where the pivot is along the rod: 0 = at A, 1 = at B, 0.5 = centre
 #define AGREE_LIMIT_DEG    10.0f   //    A and B must agree on roll to within this, or a sensor is experiencing issues
 
@@ -55,7 +54,6 @@ extern float angleError;                              //  roll seen by B minus r
 extern float tiltX;                                  //   tilt of the rod about x (roll), degrees, corrected by Servo X
 extern float tiltY;                                 //    tilt of the rod about y (pitch), degrees, corrected by Servo Y
 extern uint8_t sensorsAgree;                       //      1 when A and B agree on roll to within AGREE_LIMIT_DEG
-extern Queue xax1, xax2, yax1, yax2, zax1, zax2;  //       last AVG_SAMPLES readings of each axis
 
 
                         // Prototyping the functions, not including static types

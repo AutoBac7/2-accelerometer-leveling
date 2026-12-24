@@ -31,7 +31,6 @@
 #include "i2cmaster.h"
 #include "lcdHandler.h"
 #include "motorHandler.h"    
-#include "qNodes.h"               // Not used, but keeps it cleaner
 #include "serialHandler.h" 
 
 int angleError1 = 0;      // Tilt error about x (roll) in tenths of a degree, corrected by Servo X
